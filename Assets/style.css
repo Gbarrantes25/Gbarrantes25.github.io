@@ -2804,7 +2804,7 @@ footer {
 
   .bento {
     grid-template-columns: 1fr;
-    grid-template-areas:
+    /*grid-template-areas:
       "logo"
       "bio"
       "k1"
@@ -2812,7 +2812,7 @@ footer {
       "k3"
       "k4"
       "sectors"
-      "social";
+      "social";*/
   }
   
   .bento-card .social-row{
@@ -2834,6 +2834,18 @@ footer {
 
   .b-kpi{
     padding: 0.5rem 1.4rem;
+  }
+
+  .b-kpi span{
+    font-size: 0.6rem;
+  }
+
+  .b-kpi b{
+    font-size: 1.8rem;
+  }
+
+  .plans-group-title{
+    flex-direction: column;
   }
 
   .stack-more{
