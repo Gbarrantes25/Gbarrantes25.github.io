@@ -2528,6 +2528,10 @@ footer {
     font-size: 1rem;
   }
 
+  .b-social .bento-title{
+    margin-bottom: 0;
+  }
+
 
   .hero-actions{
     justify-content: center;
@@ -2755,6 +2759,7 @@ footer {
   .f-derechos{
     justify-items: center;
   }
+
 }
 
 @media (max-width: 400px) {
@@ -2846,6 +2851,7 @@ footer {
 
   .plans-group-title{
     flex-direction: column;
+    gap: 0.1rem;
   }
 
   .stack-more{
@@ -2931,6 +2937,10 @@ footer {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+  }
+
+  .c-method a, p {
+    font-size: .9rem;
   }
 }
 
