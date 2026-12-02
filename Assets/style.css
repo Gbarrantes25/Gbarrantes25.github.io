@@ -249,9 +249,9 @@ button {
   width: 44px;
   height: 44px;
   padding: 5px;
-  border-radius: 13px;
+  border-radius: 999px;
   background: var(--panel);
-  border: 1px solid var(--stroke-2);
+  border: 1px solid rgba(255, 255, 255, .05);
   transition: box-shadow var(--tr), border-color var(--tr);
 }
 
@@ -322,7 +322,7 @@ button {
   width: 60%;
   height: 2px;
   border-radius: 2px;
-  background: var(--grad);
+  background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .65), rgba(255, 92, 173, .65), transparent);/*var(--grad);*/
 }
 
 .nav-cta {
@@ -540,8 +540,9 @@ button {
 
 .btn-ghost:hover {
   transform: translateY(-2px);
-  border-color: rgba(76, 141, 255, .55);
-  box-shadow: var(--glow-azul);
+  border-color: rgba(46, 230, 200, .45);
+  background: rgba(46, 230, 200, .07);
+  box-shadow: 0 12px 32px -14px rgba(46, 230, 200, .35);
 }
 
 .hero-trust {
@@ -613,7 +614,7 @@ button {
 
 .console {
   border-radius: var(--r-lg);
-  background: linear-gradient(180deg, rgba(15, 21, 38, .92) 0%, rgba(9, 13, 24, .94) 100%);/*rgba(8, 11, 20, .92);*/
+  background: linear-gradient(180deg, rgba(15, 21, 38, .65) 0%, rgba(9, 13, 24, .65) 100%);/*rgba(8, 11, 20, .92);*/
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
@@ -1150,7 +1151,7 @@ section {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--grad);
+  background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .75), rgba(255, 92, 173, .65), transparent); /*var(--grad);*/
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .4s cubic-bezier(.22, 1, .36, 1);
@@ -1404,15 +1405,21 @@ section {
 }
 
 .plan-card .plan-price {
-  margin-top: .9rem;
+  margin-top: .3rem;
+  padding: .5rem .85rem;
+  width: fit-content;
   font-family: 'JetBrains Mono', monospace;
-  font-size: .78rem;
-  color: var(--turq);
+  font-size: .66rem;
   letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--turq);
+  background: rgba(46, 230, 200, .06);
+  border: 1px solid rgba(46, 230, 200, .22);
+  border-radius: var(--r-sm);
 }
 
 .plan-card .plan-price::before {
-  content: '> ';
+  content: '';
   color: var(--faint);
 }
 
@@ -1422,7 +1429,7 @@ section {
   justify-content: space-between;
   gap: .5rem;
   margin-top: 1rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
   padding: .55rem .8rem;
   font-size: .78rem;
   font-weight: 600;
@@ -1434,7 +1441,7 @@ section {
 }
 
 .plan-toggle:hover {
-  color: var(--text);
+  color: var(--turq);
   border-color: var(--stroke-2);
 }
 
@@ -1793,7 +1800,8 @@ section {
   font-size: .78rem;
   font-weight: 600;
   border-radius: 999px; /*var(--r-sm);*/
-  transition: border-color var(--tr), background var(--tr), color var(--tr);
+  border: 1px solid var(--stroke-2);
+  transition: transform var(--tr-bounce), border-color var(--tr), background var(--tr), color var(--tr), box-shadow var(--tr);
 }
 
 .p-link.repo {
@@ -1803,19 +1811,22 @@ section {
 
 .p-link.repo:hover {
   color: var(--text);
-  border-color: rgba(76, 141, 255, .55);
-  background: rgba(76, 141, 255, .08);
+  border-color: rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .05);
+  transform: translateY(-2px);
 }
 
 .p-link.demo {
-  color: #e0c5fc; /*d6fff6*/
-  background: rgba(110, 35, 216, 0.13);
-  box-shadow: inset 0 0 0 1px rgba(161, 114, 215, 0.35);
+  color: #d9fff6;
+  border-color: rgba(46, 230, 200, .32);
+  background: rgba(46, 230, 200, .06);
 }
 
 .p-link.demo:hover {
-  background: rgba(139, 87, 243, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(172, 107, 246, 0.55);
+  border-color: rgba(46, 230, 200, .55);
+  background: rgba(46, 230, 200, .12);
+  box-shadow: 0 10px 26px -12px rgba(46, 230, 200, .4);
+  transform: translateY(-2px);
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1945,7 +1956,7 @@ section {
   right: 2rem;
   height: 2px;
   border-radius: 2px;
-  background: var(--grad);
+  background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .75), rgba(255, 92, 173, .65), transparent);/*var(--grad);*/
 }
 
 .form-head {
@@ -1967,6 +1978,10 @@ section {
   letter-spacing: .14em;
   color: var(--turq);
   text-transform: uppercase;
+  background: rgba(46, 230, 200, .08);;
+  padding: .18rem .6rem;
+  border: 1px solid rgba(46, 230, 200, .3);
+  border-radius: var(--r-full);
 }
 
 .field {
@@ -2476,7 +2491,7 @@ footer {
   }
 
   .footer-grid .reveal a{
-    font-size: 0.7rem;
+    font-size: 0.86rem;
   }
   
   .f-brand :is(p){
@@ -2484,9 +2499,9 @@ footer {
   }
 
 
-  .footer-grid .f-meta :is(a,span){
+  /*.footer-grid .f-meta :is(a,span){
     font-size: 0.7rem;
-  }
+  }*/
 
   .partner-banner {
     grid-template-columns: auto 1fr auto;
@@ -2650,7 +2665,7 @@ footer {
     margin-bottom: 1.6rem;
   }
 
-.hero h1 {
+  .hero h1 {
     font-size: 2.15rem;
   }
 
@@ -2699,6 +2714,7 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: .2rem;
   }
 
 
@@ -2886,10 +2902,6 @@ footer {
     height: 35px;
   }
 
-  .bento-card .chips{
-    justify-content: center;
-  }
-
   .bento-card .chips .chip{
     padding: 0.4rem 0.4rem;
   }
@@ -2998,6 +3010,15 @@ footer {
 
   .c-method a, p {
     font-size: .9rem;
+  }
+
+  .form-head{
+    flex-direction: column;
+    gap:.2rem;
+  }
+
+  .form-card .field:has(#politicas) label{
+    font-size: 0.55rem;
   }
 }
 
