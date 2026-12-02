@@ -858,6 +858,7 @@ $$('.plan-toggle').forEach(toggle => {
     });
 })();
 
+/*Borra #Session del URL*/
 document.querySelectorAll('a[href^="#"]').forEach(enlace => {
     enlace.addEventListener('click', function (e) {
       e.preventDefault(); // Evita que se agregue el # a la URL
@@ -871,9 +872,19 @@ document.querySelectorAll('a[href^="#"]').forEach(enlace => {
     });
   });
 
-window.addEventListener('load', () => {
+
+
+/*Borra los url completas con #secciones, las manda a la seccion y limpia el url sin recargar la página*/
+window.addEventListener('DOMContentLoaded', () => {
     if (window.location.hash) {
-      // Elimina el #nombre de la URL sin recargar la página
-      history.replaceState(null, null, window.location.pathname + window.location.search);
+      const seccion = document.querySelector(window.location.hash);
+      
+      // 1. Asegura que el usuario baje a la sección solicitada (ej. #sobre)
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // 2. Limpia la URL a "https://gbarrantes25.github.io/" sin recargar
+      history.replaceState(null, '', window.location.pathname + window.location.search);
     }
 });
