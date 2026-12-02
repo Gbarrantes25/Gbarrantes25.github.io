@@ -857,3 +857,23 @@ $$('.plan-toggle').forEach(toggle => {
         if (e.target.closest('.brand-logo, .b-logo')) e.preventDefault();
     });
 })();
+
+document.querySelectorAll('a[href^="#"]').forEach(enlace => {
+    enlace.addEventListener('click', function (e) {
+      e.preventDefault(); // Evita que se agregue el # a la URL
+      
+      const idDestino = this.getAttribute('href');
+      const seccion = document.querySelector(idDestino);
+      
+      if (seccion) {
+        seccion.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+window.addEventListener('load', () => {
+    if (window.location.hash) {
+      // Elimina el #nombre de la URL sin recargar la página
+      history.replaceState(null, null, window.location.pathname + window.location.search);
+    }
+});
