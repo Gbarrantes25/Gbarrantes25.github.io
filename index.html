@@ -5,9 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Giancarlo Barrantes — Consultoría BI &amp; Data Analytics</title>
-    <link href="./Assets/Img/Vector-logo.svg" rel="icon" type="image/svg+xml" />
+
+    <!-- ════════════════ SEO / Social ════════════════ -->
     <meta name="description"
         content="Consultor de Business Intelligence. Dashboards en Power BI, Excel, Python y SQL que convierten los datos de tu empresa en decisiones. Lima, Perú." />
+    <meta name="author" content="Giancarlo Barrantes" />
+    <meta name="theme-color" content="#05070d" />
     <meta name="google-site-verification" content="9ANuBQUI0jNlDR2EcE1dKOTaZNRX25ovBsgBF03bxP0" />
 
     <!-- Open Graph -->
@@ -29,20 +32,33 @@
         content="Dashboards en Power BI, Excel, Python y SQL que convierten los datos de tu empresa en decisiones." />
     <meta name="twitter:image" content="https://gbarrantes25.github.io/Assets/Img/og-image.png" />
 
+    <link href="./Assets/Img/Vector-logo.svg" rel="icon" type="image/svg+xml" />
+
+    <!-- ════════════════ Tipografías (carga no bloqueante) ════════════════ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet" />
-    <link href="Assets/style.css" rel="stylesheet" />
-    <script>document.documentElement.classList.remove('no-js');</script>
-    <script defer src="Assets/scripts.js"></script>
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet" />
+    </noscript>
+
+    <!-- ════════════════ Estilos y lógica ════════════════ -->
+    <link href="styles.css" rel="stylesheet" />
+    <script>
+        /* Mejora progresiva: sin JavaScript el contenido .reveal siempre es visible. */
+        document.documentElement.classList.remove('no-js');
+    </script>
+    <script defer src="app.js"></script>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <!-- Sprites SVG reutilizables -->
+    <!-- ════════════════ Sprite SVG reutilizable ════════════════
+         Una sola definición por icono; se usa con <use href="#ico-x" />. -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="ico-github" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
@@ -60,7 +76,7 @@
             <path d="M448.5 209.9c-44 .1-87-13.6-122.8-39.2l0 178.7c0 33.1-10.1 65.4-29 92.6s-45.6 48-76.6 59.6-64.8 13.5-96.9 5.3-60.9-25.9-82.7-50.8-35.3-56-39-88.9 2.9-66.1 18.6-95.2 40-52.7 69.6-67.7 62.9-20.5 95.7-16l0 89.9c-15-4.7-31.1-4.6-46 .4s-27.9 14.6-37 27.3-14 28.1-13.9 43.9 5.2 31 14.5 43.7 22.4 22.1 37.4 26.9 31.1 4.8 46-.1 28-14.4 37.2-27.1 14.2-28.1 14.2-43.8l0-349.4 88 0c-.1 7.4 .6 14.9 1.9 22.2 3.1 16.3 9.4 31.9 18.7 45.7s21.3 25.6 35.2 34.6c19.9 13.1 43.2 20.1 67 20.1l0 87.4z" />
         </symbol>
         <symbol id="ico-instagram" viewBox="0 0 448 512" fill="currentColor">
-            <path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+            <path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 22.9 34.7 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
         </symbol>
         <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -100,6 +116,11 @@
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
         </symbol>
+        <symbol id="ico-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+        </symbol>
         <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3" />
@@ -110,13 +131,15 @@
         </symbol>
     </svg>
 
+    <!-- Decoración de fondo global (rejilla + auroras) -->
     <div class="bg-decor" aria-hidden="true"></div>
 
-    <!-- ════════════════════════════════ NAVBAR ═══════════════════════════ -->
+    <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
     <header class="nav" id="navbar">
         <div class="nav-inner">
-            <a class="brand" href="#inicio" aria-label="Giancarlo Barrantes — inicio">
-                <span class="brand-logo"><img src="./Assets/Img/Vector-logo.svg" alt="Logo de Giancarlo Barrantes" decoding="async" /></span>
+            <a class="brand" href="#inicio" aria-label="Giancarlo Barrantes — volver al inicio">
+                <span class="brand-logo"><img src="./Assets/Img/Vector-logo.svg" alt="Logo de Giancarlo Barrantes"
+                        width="34" height="34" decoding="async" /></span>
                 <span class="brand-name">
                     <strong>Giancarlo Barrantes</strong>
                     <span>BI &amp; Data Consulting</span>
@@ -133,7 +156,7 @@
                     <li><a href="#proyectos">Proyectos</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                     <li>
-                        <a class="nav-cta" href="#contacto">
+                        <a class="nav-cta nav-cta-menu" href="#contacto">
                             <span class="pulse-dot" aria-hidden="true"></span>
                             <span class="cta-label">Iniciar proyecto</span>
                         </a>
@@ -146,7 +169,7 @@
                 <span class="cta-label">Iniciar proyecto</span>
             </a>
 
-            <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false"
+            <button class="nav-burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false"
                 aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
@@ -155,16 +178,16 @@
 
     <main id="main">
 
-        <!-- ════════════════════════════════ HERO ═════════════════════════ -->
-        <section class="hero" id="inicio">
+        <!-- ═══════════════════════════════ HERO ════════════════════════════ -->
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
             <canvas id="net" aria-hidden="true"></canvas>
 
             <div class="container hero-inner">
                 <div class="hero-copy reveal">
-                    <span class="status-pill" id="statusPill"><span class="dot" aria-hidden="true"></span><span
-                            id="statusText">Consultor disponible</span></span>
+                    <p class="status-pill" id="statusPill"><span class="dot" aria-hidden="true"></span><span
+                            id="statusText">Consultor disponible</span></p>
 
-                    <h1>Datos que se leen con claridad.
+                    <h1 id="hero-title">Datos que se leen con claridad.
                         <span class="line-2 grad-text">Decisiones que se toman rápido.</span>
                     </h1>
 
@@ -180,18 +203,24 @@
 
                     <div class="hero-trust">
                         <span>Stack diario</span>
-                        <span class="tools" aria-label="Herramientas principales">
-                            <span class="tool-ico"><img src="./Assets/Img/powerbi-icon.svg" alt="Power BI" decoding="async" /></span>
-                            <span class="tool-ico"><img src="./Assets/Img/Excel.svg" alt="Excel" decoding="async" /></span>
-                            <span class="tool-ico"><img src="./Assets/Img/sql.png" alt="SQL" decoding="async" /></span>
-                            <span class="tool-ico"><img src="./Assets/Img/python.svg" alt="Python" decoding="async" /></span>
+                        <span class="tools" aria-label="Herramientas principales: Power BI, Excel, SQL y Python">
+                            <span class="tool-ico"><img src="./Assets/Img/powerbi-icon.svg" alt="Power BI" width="25"
+                                    height="25" decoding="async" /></span>
+                            <span class="tool-ico"><img src="./Assets/Img/Excel.svg" alt="Excel" width="25" height="25"
+                                    decoding="async" /></span>
+                            <span class="tool-ico"><img src="./Assets/Img/sql.png" alt="SQL" width="25" height="25"
+                                    decoding="async" /></span>
+                            <span class="tool-ico"><img src="./Assets/Img/python.svg" alt="Python" width="25"
+                                    height="25" decoding="async" /></span>
                         </span>
                     </div>
                 </div>
 
                 <!-- Consola: consulta en vivo sobre el portafolio -->
                 <div class="console-wrap reveal" style="--d:.14s">
-                    <div class="console" aria-label="Demostración interactiva: consulta SQL sobre el portafolio">
+                    <p class="sr-only">Tarjeta de demostración con una consulta SQL que resume el portafolio por
+                        herramienta y sus resultados.</p>
+                    <div class="console">
                         <div class="console-bar">
                             <span class="cd r" aria-hidden="true"></span>
                             <span class="cd y" aria-hidden="true"></span>
@@ -200,15 +229,15 @@
                             <span class="console-tag">consulta en vivo</span>
                         </div>
 
-                        <pre class="console-body mono" id="consoleBody"><code id="sqlCode"><span class="kw">SELECT </span>herramienta,<span class="fn"> COUNT(*)</span><span class="kw"> AS </span>proyectos
+                        <pre class="console-body mono" id="consoleBody" aria-hidden="true"><code id="sqlCode"><span class="kw">SELECT </span>herramienta,<span class="fn"> COUNT(*)</span><span class="kw"> AS </span>proyectos
 <span class="kw">FROM </span><span class="str">portafolio.gb</span>
 <span class="kw">GROUP BY </span>herramienta
-<span class="kw">ORDER BY </span>proyectos <span class="kw">DESC</span>;</code><span class="caret"
-                                aria-hidden="true"></span></pre>
+<span class="kw">ORDER BY </span>proyectos <span class="kw">DESC</span>;</code><span class="caret" aria-hidden="true"></span></pre>
 
                         <div class="console-result">
                             <div class="kpi-row">
-                                <div class="kpi"><b data-count="13" data-auto="total">13</b><span>Proyectos</span></div>
+                                <div class="kpi"><b data-count="13" data-auto="total">13</b><span>Proyectos</span>
+                                </div>
                                 <div class="kpi"><b data-count="6" data-auto-tech>6</b><span>Power BI</span></div>
                                 <div class="kpi"><b data-count="4" data-auto-tech>4</b><span>Python</span></div>
                                 <div class="kpi"><b data-count="2" data-suffix="+">2+</b><span>Años exp.</span></div>
@@ -216,14 +245,14 @@
 
                             <div class="bars-chart" id="barsChart" role="img"
                                 aria-label="Proyectos por herramienta: Power BI 6, Python 4, Excel 2, Looker Studio 1">
-                                <div class="bar-col"><span class="bar-val">6</span><span class="bar" style="--h:100%"></span><span
-                                        class="bar-label">POWER BI</span></div>
-                                <div class="bar-col"><span class="bar-val">4</span><span class="bar" style="--h:66%"></span><span
-                                        class="bar-label">PYTHON</span></div>
-                                <div class="bar-col"><span class="bar-val">2</span><span class="bar" style="--h:33%"></span><span
-                                        class="bar-label">EXCEL</span></div>
-                                <div class="bar-col"><span class="bar-val">1</span><span class="bar" style="--h:17%"></span><span
-                                        class="bar-label">DATA STUDIO</span></div>
+                                <div class="bar-col"><span class="bar-val">6</span><span class="bar"
+                                        style="--h:100%"></span><span class="bar-label">POWER BI</span></div>
+                                <div class="bar-col"><span class="bar-val">4</span><span class="bar"
+                                        style="--h:66%"></span><span class="bar-label">PYTHON</span></div>
+                                <div class="bar-col"><span class="bar-val">2</span><span class="bar"
+                                        style="--h:33%"></span><span class="bar-label">EXCEL</span></div>
+                                <div class="bar-col"><span class="bar-val">1</span><span class="bar"
+                                        style="--h:17%"></span><span class="bar-label">DATA STUDIO</span></div>
                             </div>
 
                             <p class="console-hint">dataset: github.com/gbarrantes25</p>
@@ -233,7 +262,7 @@
             </div>
         </section>
 
-        <!-- ════════════════════════════════ TICKER ═══════════════════════ -->
+        <!-- ═══════════════════════════════ TICKER ══════════════════════════ -->
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
                 <div class="ticker-half">
@@ -263,17 +292,22 @@
             </div>
         </div>
 
-        <!-- ═══════════════════════════ 01 · SOBRE MÍ ═════════════════════ -->
-        <section id="sobre">
+        <!-- ════════════════════════════ 01 · SOBRE MÍ ═════════════════════ -->
+        <section id="sobre" aria-labelledby="sobre-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">01 · Sobre mí</span>
-                    <h2 class="sec-title">Un consultor que habla de negocio, no solo de fórmulas</h2>
+                    <p class="sec-kicker">01 · Sobre mí</p>
+                    <h2 class="sec-title" id="sobre-title">Un consultor que habla de negocio, no solo de fórmulas</h2>
                     <p class="sec-sub">Domino las herramientas, pero lo importante es lo que hacen por tu empresa.</p>
                 </div>
 
                 <div class="bento">
-                    <div class="bento-card b-bio reveal">
+                    <div class="bento-card b-logo reveal">
+                        <div class="ring"><img src="./Assets/Img/Vector-logo.svg" alt="Logo de Giancarlo Barrantes"
+                                width="170" height="170" decoding="async" /></div>
+                    </div>
+
+                    <div class="bento-card b-bio reveal" style="--d:.06s">
                         <span class="role">Consultor BI &amp; Analytics</span>
                         <h3>Giancarlo Barrantes</h3>
                         <p>Transformo datos complejos en información clara que impulsa el crecimiento de las
@@ -281,27 +315,23 @@
                             una comprensión real de las necesidades del negocio.</p>
                         <p>Cada solución que diseño es a medida: modelo de datos sólido, visualizaciones que se
                             entienden en segundos y resultados concretos que se pueden medir.</p>
-                        <p>He trabajado con empresas de logística, hotelería, consultoría y turismo, ayudándolas a automatizar reportes y a decidir con evidencia.
-                        </p>
+                        <p>He trabajado con empresas de logística, hotelería, consultoría y turismo, ayudándolas a
+                            automatizar reportes y a decidir con evidencia.</p>
                     </div>
 
-                    <div class="bento-card b-logo reveal" style="--d:.1s">
-                        <div class="ring"><img src="./Assets/Img/Vector-logo.svg" alt="Logo de Giancarlo Barrantes" decoding="async" /></div>
-                    </div>
-
-                    <div class="bento-card b-kpi reveal" style="--d:.05s">
+                    <div class="bento-card b-kpi reveal">
                         <b class="counter" data-count="1200" data-suffix="+">1200+</b>
                         <span>Horas de consultoría</span>
                     </div>
-                    <div class="bento-card b-kpi reveal" style="--d:.1s">
+                    <div class="bento-card b-kpi reveal" style="--d:.06s">
                         <b class="counter" data-count="5" data-suffix="+">5+</b>
                         <span>Clientes satisfechos</span>
                     </div>
-                    <div class="bento-card b-kpi reveal" style="--d:.15s">
+                    <div class="bento-card b-kpi reveal" style="--d:.12s">
                         <b class="counter" data-count="2" data-suffix="+">2+</b>
                         <span>Años de experiencia</span>
                     </div>
-                    <div class="bento-card b-kpi reveal" style="--d:.2s">
+                    <div class="bento-card b-kpi reveal" style="--d:.18s">
                         <b class="counter" data-count="100" data-suffix="%">100%</b>
                         <span>Dedicación</span>
                     </div>
@@ -311,101 +341,115 @@
                             <svg width="14" height="14" aria-hidden="true"><use href="#ico-briefcase" /></svg>
                             Sectores atendidos
                         </p>
-                        <div class="chips">
-                            <span class="chip">Logística</span>
-                            <span class="chip">Hotelería</span>
-                            <span class="chip">Turismo</span>
-                            <span class="chip">Consultoría</span>
-                            <span class="chip">Finanzas</span>
-                        </div>
+                        <ul class="chips">
+                            <li class="chip">Logística</li>
+                            <li class="chip">Hotelería</li>
+                            <li class="chip">Turismo</li>
+                            <li class="chip">Consultoría</li>
+                            <li class="chip">Finanzas</li>
+                        </ul>
                     </div>
 
-                    <div class="bento-card b-social reveal" style="--d:.1s">
+                    <div class="bento-card b-social reveal" style="--d:.06s">
                         <p class="bento-title">
                             <svg width="14" height="14" aria-hidden="true"><use href="#ico-share" /></svg>
                             Sígueme en
                         </p>
-                        <div class="social-row">
-                            <a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener" title="GitHub"
-                                aria-label="GitHub"><svg width="20" height="20"><use href="#ico-github" /></svg></a>
-                            <a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank" rel="noopener" title="GitLab"
-                                aria-label="GitLab"><svg width="20" height="20"><use href="#ico-gitlab" /></svg></a>
-                            <a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank" rel="noopener" title="LinkedIn"
-                                aria-label="LinkedIn"><svg width="20" height="20"><use href="#ico-linkedin" /></svg></a>
-                            <a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank" rel="noopener"
-                                title="YouTube" aria-label="YouTube"><svg width="20" height="20"><use
-                                        href="#ico-youtube" /></svg></a>
-                            <a href="https://www.tiktok.com/@gbarrantes25" target="_blank" rel="noopener" title="TikTok"
-                                aria-label="TikTok"><svg width="18" height="18"><use href="#ico-tiktok" /></svg></a>
-                            <a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank" rel="noopener"
-                                title="Instagram" aria-label="Instagram"><svg width="19" height="19"><use
-                                        href="#ico-instagram" /></svg></a>
-                        </div>
+                        <ul class="social-row">
+                            <li><a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener noreferrer"
+                                    title="GitHub" aria-label="GitHub (se abre en una pestaña nueva)"><svg width="20"
+                                        height="20" aria-hidden="true"><use href="#ico-github" /></svg></a></li>
+                            <li><a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="GitLab"
+                                    aria-label="GitLab (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-gitlab" /></svg></a></li>
+                            <li><a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="LinkedIn"
+                                    aria-label="LinkedIn (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-linkedin" /></svg></a></li>
+                            <li><a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="YouTube"
+                                    aria-label="YouTube (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-youtube" /></svg></a></li>
+                            <li><a href="https://www.tiktok.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="TikTok"
+                                    aria-label="TikTok (se abre en una pestaña nueva)"><svg width="18" height="18"
+                                        aria-hidden="true"><use href="#ico-tiktok" /></svg></a></li>
+                            <li><a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="Instagram"
+                                    aria-label="Instagram (se abre en una pestaña nueva)"><svg width="19" height="19"
+                                        aria-hidden="true"><use href="#ico-instagram" /></svg></a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════════════════════ 02 · STACK ════════════════════════ -->
-        <section id="stack">
+        <!-- ════════════════════════════ 02 · STACK ═════════════════════════ -->
+        <section id="stack" aria-labelledby="stack-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">02 · Stack</span>
-                    <h2 class="sec-title">Herramientas que uso todos los días</h2>
+                    <p class="sec-kicker">02 · Stack</p>
+                    <h2 class="sec-title" id="stack-title">Herramientas que uso todos los días</h2>
                     <p class="sec-sub">Del origen del dato al tablero ejecutivo, con el stack que ya usa tu equipo.
                     </p>
                 </div>
 
-                <div class="stack-grid">
-                    <div class="stack-tile reveal">
-                        <img src="./Assets/Img/powerbi-icon.svg" alt="Power BI" height="52" decoding="async" />
+                <ul class="stack-grid">
+                    <li class="stack-tile reveal">
+                        <img src="./Assets/Img/powerbi-icon.svg" alt="Power BI" width="52" height="52"
+                            decoding="async" />
                         <b>Power BI</b>
-                    </div>
-                    <div class="stack-tile reveal" style="--d:.06s">
-                        <img src="./Assets/Img/Excel.svg" alt="Excel" height="52" decoding="async" />
+                    </li>
+                    <li class="stack-tile reveal" style="--d:.06s">
+                        <img src="./Assets/Img/Excel.svg" alt="Excel" width="52" height="52" decoding="async" />
                         <b>Excel</b>
-                    </div>
-                    <div class="stack-tile reveal" style="--d:.12s">
-                        <img src="./Assets/Img/sql.png" alt="SQL" height="52" decoding="async" />
+                    </li>
+                    <li class="stack-tile reveal" style="--d:.12s">
+                        <img src="./Assets/Img/sql.png" alt="SQL" width="52" height="52" decoding="async" />
                         <b>SQL</b>
-                    </div>
-                    <div class="stack-tile reveal" style="--d:.18s">
-                        <img src="./Assets/Img/python.svg" alt="Python" height="52" decoding="async" />
+                    </li>
+                    <li class="stack-tile reveal" style="--d:.18s">
+                        <img src="./Assets/Img/python.svg" alt="Python" width="52" height="52" decoding="async" />
                         <b>Python</b>
-                    </div>
-                    <div class="stack-tile reveal" style="--d:.24s">
-                        <img src="./Assets/Img/DataStudio.svg" alt="Data Studio" height="52" decoding="async" />
+                    </li>
+                    <li class="stack-tile reveal" style="--d:.24s">
+                        <img src="./Assets/Img/DataStudio.svg" alt="Data Studio" width="52" height="52"
+                            decoding="async" />
                         <b>Data Studio</b>
-                    </div>
-                </div>
+                    </li>
+                </ul>
 
                 <div class="stack-more reveal">
                     <span class="lbl">También en el stack</span>
-                    <span class="chip">Power Query</span>
-                    <span class="chip">Power Pivot</span>
-                    <span class="chip">DAX</span>
-                    <span class="chip">BigQuery</span>
-                    <span class="chip">NeonDB</span>
-                    <span class="chip">Pandas</span>
-                    <span class="chip">Plotly</span>
-                    <span class="chip">Streamlit</span>
-                    <span class="chip">Marimo</span>
+                    <ul class="chips">
+                        <li class="chip">Power Query</li>
+                        <li class="chip">Power Pivot</li>
+                        <li class="chip">DAX</li>
+                        <li class="chip">BigQuery</li>
+                        <li class="chip">NeonDB</li>
+                        <li class="chip">Pandas</li>
+                        <li class="chip">Plotly</li>
+                        <li class="chip">Streamlit</li>
+                        <li class="chip">Marimo</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════════════════════ 03 · SERVICIOS ════════════════════ -->
-        <section id="servicios">
+        <!-- ═══════════════════════════ 03 · SERVICIOS ══════════════════════ -->
+        <section id="servicios" aria-labelledby="servicios-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">03 · Servicios</span>
-                    <h2 class="sec-title">Modalidades de consultoría</h2>
-                    <p class="sec-sub">Soporte para proyectos en marcha o dashboards construidos desde cero. <wbr>Precios
+                    <p class="sec-kicker">03 · Servicios</p>
+                    <h2 class="sec-title" id="servicios-title">Modalidades de consultoría</h2>
+                    <p class="sec-sub">Soporte para proyectos en marcha o dashboards construidos desde cero. Precios
                         bajo cotización según alcance.</p>
                 </div>
 
+                <!-- Selector de modalidad (cambia los alcances de los planes dashboard) -->
                 <div class="select-shell reveal">
-                    <span class="sel-label">Filtrar</span>
+                    <span class="sel-label" id="modLabel">Modalidad</span>
                     <div class="sel-field">
                         <select class="segmented" id="modSelect" aria-label="Modalidad de consultoría">
                             <option value="excel" selected>Excel</option>
@@ -413,10 +457,10 @@
                             <option value="hibrida">Híbrida</option>
                             <option value="python">Python</option>
                         </select>
-                        <svg class="sel-chevron" width="14" height="14" aria-hidden="true"><use href="#ico-chevron" /></svg>
+                        <svg class="sel-chevron" width="14" height="14" aria-hidden="true"><use
+                                href="#ico-chevron" /></svg>
                     </div>
                 </div>
-
 
                 <div class="plans-group">
                     <div class="plans-group-title reveal">
@@ -429,10 +473,11 @@
                             <h4>Hora</h4>
                             <p class="plan-sub">Consultoría puntual</p>
                             <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false" aria-controls="det-plan-1">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-plan-1">
                                 <div>
                                     <ul>
                                         <li>Soporte técnico inmediato</li>
@@ -444,15 +489,17 @@
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal">
+                        <article class="plan-card reveal" style="--d:.06s">
                             <span class="plan-num">PLAN/02</span>
                             <h4>Pack Express</h4>
                             <p class="plan-sub">10 horas de soporte</p>
                             <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-plan-2">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-plan-2">
                                 <div>
                                     <ul>
                                         <li>10 horas de consultoría</li>
@@ -466,15 +513,17 @@
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal">
+                        <article class="plan-card reveal" style="--d:.12s">
                             <span class="plan-num">PLAN/03</span>
                             <h4>Pack Pro</h4>
                             <p class="plan-sub">20 horas de soporte</p>
                             <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-plan-3">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-plan-3">
                                 <div>
                                     <ul>
                                         <li>20 horas de consultoría</li>
@@ -489,15 +538,17 @@
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal">
+                        <article class="plan-card reveal" style="--d:.18s">
                             <span class="plan-num">PLAN/04</span>
                             <h4>Pack Premium</h4>
                             <p class="plan-sub">30 horas de soporte</p>
                             <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-plan-4">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-plan-4">
                                 <div>
                                     <ul>
                                         <li>30 horas de consultoría</li>
@@ -525,7 +576,7 @@
                             <h4>Dashboard Express</h4>
                             <p class="plan-sub">Proyecto estándar desde 0</p>
                             <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-dash-express">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 10 horas de proyecto</li>
@@ -570,18 +621,20 @@
                                     </ul>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-dash-express">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal">
+                        <article class="plan-card reveal" style="--d:.06s">
                             <span class="plan-num">DASH/CUSTOM</span>
                             <h4>Dashboard Custom</h4>
                             <p class="plan-sub">Proyecto personalizado desde 0</p>
                             <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-dash-custom">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 20 horas de proyecto</li>
@@ -631,18 +684,20 @@
                                     </ul>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-dash-custom">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal">
+                        <article class="plan-card reveal" style="--d:.12s">
                             <span class="plan-num">DASH/ENTERPRISE</span>
                             <h4>Dashboard Enterprise</h4>
                             <p class="plan-sub">Proyecto corporativo desde 0</p>
                             <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details">
+                            <div class="plan-details" id="det-dash-enterprise">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 40 horas de proyecto</li>
@@ -695,7 +750,9 @@
                                     </ul>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button">Ver detalles
+                            <button class="plan-toggle" type="button" aria-expanded="false"
+                                aria-controls="det-dash-enterprise">
+                                Ver detalles
                                 <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
                             </button>
                             <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
@@ -709,28 +766,29 @@
                     </span>
                     <div>
                         <h4>Full-Time BI Partner</h4>
-                        <p>Consultor dedicado mensual: Sesión inicial, modelado, informes, sesiones de ajuste semanal, manual y más...</p>
+                        <p>Consultor dedicado mensual: sesión inicial, modelado, informes, sesiones de ajuste
+                            semanal, manual y más.</p>
                     </div>
                     <a class="btn btn-primary" href="#contacto">Consultar</a>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════════════════════ 04 · PROCESO ══════════════════════ -->
-        <section id="proceso">
+        <!-- ═══════════════════════════ 04 · PROCESO ════════════════════════ -->
+        <section id="proceso" aria-labelledby="proceso-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">04 · Proceso</span>
-                    <h2 class="sec-title">Cómo trabajo, paso a paso</h2>
+                    <p class="sec-kicker">04 · Proceso</p>
+                    <h2 class="sec-title" id="proceso-title">Cómo trabajo, paso a paso</h2>
                     <p class="sec-sub">Un método claro para que siempre sepas en qué punto del proyecto estamos.</p>
                 </div>
 
-                <div class="process-track">
-                    <div class="step reveal">
+                <ol class="process-track">
+                    <li class="step reveal">
                         <span class="step-num">PASO/01</span>
-                        <span class="step-ico">
+                        <span class="step-ico" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="11" cy="11" r="7" />
                                 <line x1="21" y1="21" x2="16.5" y2="16.5" />
                             </svg>
@@ -738,12 +796,12 @@
                         <h4>Diagnóstico</h4>
                         <p>Revisamos tus fuentes de datos, indicadores y reportes actuales para definir el alcance
                             real del proyecto.</p>
-                    </div>
-                    <div class="step reveal" style="--d:.08s">
+                    </li>
+                    <li class="step reveal" style="--d:.08s">
                         <span class="step-num">PASO/02</span>
-                        <span class="step-ico">
+                        <span class="step-ico" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="3" y="3" width="7" height="7" rx="1.5" />
                                 <rect x="14" y="3" width="7" height="4" rx="1.5" />
                                 <rect x="14" y="10" width="7" height="11" rx="1.5" />
@@ -753,12 +811,12 @@
                         <h4>Diseño</h4>
                         <p>Modelo de datos y prototipo del dashboard: qué medir, con qué jerarquías y cómo
                             visualizarlo para tu audiencia.</p>
-                    </div>
-                    <div class="step reveal" style="--d:.16s">
+                    </li>
+                    <li class="step reveal" style="--d:.16s">
                         <span class="step-num">PASO/03</span>
-                        <span class="step-ico">
+                        <span class="step-ico" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="4 17 10 11 4 5" />
                                 <line x1="12" y1="19" x2="20" y2="19" />
                             </svg>
@@ -766,12 +824,12 @@
                         <h4>Desarrollo</h4>
                         <p>ETL, medidas DAX e interfaz, con sesiones de ajuste para que el resultado sea exactamente
                             lo que necesitas.</p>
-                    </div>
-                    <div class="step reveal" style="--d:.24s">
+                    </li>
+                    <li class="step reveal" style="--d:.24s">
                         <span class="step-num">PASO/04</span>
-                        <span class="step-ico">
+                        <span class="step-ico" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="9" />
                                 <polyline points="8 12.5 11 15.5 16 9.5" />
                             </svg>
@@ -779,21 +837,22 @@
                         <h4>Entrega</h4>
                         <p>Capacitación a tu equipo, manual en PDF y soporte post-proyecto para que la solución
                             se mantenga viva.</p>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- ═══════════════════════════ 05 · PROYECTOS ════════════════════ -->
-        <section id="proyectos">
+        <!-- ═══════════════════════════ 05 · PROYECTOS ══════════════════════ -->
+        <section id="proyectos" aria-labelledby="proyectos-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">05 · Proyectos</span>
-                    <h2 class="sec-title">Soluciones reales para problemas reales</h2>
+                    <p class="sec-kicker">05 · Proyectos</p>
+                    <h2 class="sec-title" id="proyectos-title">Soluciones reales para problemas reales</h2>
                     <p class="sec-sub">Cada proyecto nace de una necesidad concreta de negocio. Filtra por nivel de
                         complejidad.</p>
                 </div>
 
+                <!-- Filtro por dificultad (el total de cada nivel lo calcula app.js) -->
                 <div class="select-shell reveal">
                     <span class="sel-label">Filtrar</span>
                     <div class="sel-field">
@@ -803,16 +862,20 @@
                             <option value="intermedio">Intermedio · 5</option>
                             <option value="avanzado">Avanzado · 7</option>
                         </select>
-                        <svg class="sel-chevron" width="14" height="14" aria-hidden="true"><use href="#ico-chevron" /></svg>
+                        <svg class="sel-chevron" width="14" height="14" aria-hidden="true"><use
+                                href="#ico-chevron" /></svg>
                     </div>
                 </div>
 
+                <!-- Región viva: anuncia a lectores de pantalla cuántos proyectos se muestran -->
+                <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
 
                 <div class="projects-grid" id="projectsGrid">
 
                     <article class="project-card reveal" data-difficulty="basico">
                         <div class="project-media"><img src="./Assets/Img/Simple Sales.PNG"
-                                alt="Dashboard Simple Sales en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard Simple Sales en Power BI" width="600" height="347" loading="lazy"
+                                decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge basico">Básico</span>
@@ -822,9 +885,9 @@
                             <p>Dashboard de ventas simplificado para analizar unidades y productos vendidos por
                                 representante de ventas de manera clara y directa.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Simple-Sales-Dashboard-PowerBI/tree/main">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://raw.githubusercontent.com/Gbarrantes25/Simple-Sales-Dashboard-PowerBI/refs/heads/main/Demo.gif">Ver
                                     demo</a>
                             </div>
@@ -833,7 +896,8 @@
 
                     <article class="project-card reveal" data-difficulty="intermedio">
                         <div class="project-media"><img src="./Assets/Img/Employee.PNG"
-                                alt="Dashboard de gestión de empleados en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de gestión de empleados en Power BI" width="600" height="335"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
@@ -843,9 +907,9 @@
                             <p>Gestión de empleados en Power BI: información clave del personal centralizada e
                                 interactiva.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Employee-Dashboard-PowerBI/blob/main/">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://raw.githubusercontent.com/Gbarrantes25/Employee-Dashboard-PowerBI/refs/heads/main/Demo.gif">Ver
                                     demo</a>
                             </div>
@@ -854,7 +918,8 @@
 
                     <article class="project-card reveal" data-difficulty="intermedio">
                         <div class="project-media"><img src="./Assets/Img/Revenue Management.PNG"
-                                alt="Dashboard de revenue management hotelero en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de revenue management hotelero en Power BI" width="600" height="330"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
@@ -864,9 +929,9 @@
                             <p>Análisis y optimización del rendimiento de ingresos de una cadena hotelera
                                 multinacional con parámetros dinámicos.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RevenueManagement-Dashboard-PowerBI">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://www.youtube.com/watch?v=TMqiaGSsMXk">Ver demo</a>
                             </div>
                         </div>
@@ -874,7 +939,8 @@
 
                     <article class="project-card reveal" data-difficulty="intermedio">
                         <div class="project-media"><img src="./Assets/Img/Shipping Market Analysis.PNG"
-                                alt="Dashboard del mercado naviero en Data Studio" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard del mercado naviero en Data Studio" width="600" height="391"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
@@ -884,9 +950,9 @@
                             <p>Flujo de importaciones y exportaciones del mercado peruano mediante datos de comercio
                                 marítimo.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Shipping-Market-Analysis-Dashboard-LookerStudio">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://lookerstudio.google.com/u/0/reporting/662290e1-6469-415e-8c76-e495184ed1b6">Ver
                                     demo</a>
                             </div>
@@ -895,7 +961,8 @@
 
                     <article class="project-card reveal" data-difficulty="intermedio">
                         <div class="project-media"><img src="./Assets/Img/AcademicPerformance.PNG"
-                                alt="Dashboard de rendimiento académico en Python y Streamlit" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de rendimiento académico en Python y Streamlit" width="600"
+                                height="310" loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
@@ -905,9 +972,9 @@
                             <p>Exploración interactiva del desempeño de alumnos por curso, aula y periodo sobre un
                                 modelo de datos dimensional completo.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/AcademicPerformance-python-streamlit">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://academicperfomance.streamlit.app/">Ver demo</a>
                             </div>
                         </div>
@@ -915,7 +982,8 @@
 
                     <article class="project-card reveal" data-difficulty="intermedio">
                         <div class="project-media"><img src="./Assets/Img/RealStateDubaiPNG.PNG"
-                                alt="Análisis del mercado inmobiliario de Dubái en Python y Marimo" loading="lazy" decoding="async" /></div>
+                                alt="Análisis del mercado inmobiliario de Dubái en Python y Marimo" width="600"
+                                height="311" loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
@@ -925,9 +993,9 @@
                             <p>Evolución de precios, valor de ventas y volumen de transacciones del mercado
                                 inmobiliario de Dubái en un notebook interactivo.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RealStateDubai-Dashboard">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://molab.marimo.io/notebooks/nb_uZDGMLYu2AM41RZHYwq6ut/app">Ver demo</a>
                             </div>
                         </div>
@@ -935,7 +1003,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/SupermarketSales.png"
-                                alt="Dashboard de ventas de supermercado en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de ventas de supermercado en Power BI" width="600" height="336"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -945,9 +1014,9 @@
                             <p>Rendimiento comercial de múltiples sucursales en tiempo real, conectado a una base de
                                 datos remota en Supabase (PostgreSQL).</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Supermarket-Sales-Dashboard-PowerBI">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://youtu.be/NiG0zqzfKKQ">Ver demo</a>
                             </div>
                         </div>
@@ -955,7 +1024,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/Chief Financial Officer.PNG"
-                                alt="Dashboard ejecutivo para CFO en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard ejecutivo para CFO en Power BI" width="600" height="337"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -965,9 +1035,9 @@
                             <p>Dashboard ejecutivo para CFOs: estado financiero de una cadena de restaurantes
                                 centralizado y en tiempo real.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/CFO-Dashboard-PowerBI">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://youtu.be/ISpue331_Y8">Ver demo</a>
                             </div>
                         </div>
@@ -975,7 +1045,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/Construction Project.PNG"
-                                alt="Dashboard de control de proyectos de construcción en Excel" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de control de proyectos de construcción en Excel" width="600"
+                                height="294" loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -985,9 +1056,9 @@
                             <p>Seguimiento de obras: progreso real vs. planificado, desviaciones de presupuesto,
                                 alertas de riesgo y KPIs como CPI y avance por fase.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/ConstructionProject-Dashboard-Excel">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://youtu.be/UGYFBVz-8AA">Ver demo</a>
                             </div>
                         </div>
@@ -995,7 +1066,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/RainforestHotel.PNG"
-                                alt="Dashboard de ingresos del hotel Rainforest en Excel" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de ingresos del hotel Rainforest en Excel" width="600" height="374"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -1005,9 +1077,9 @@
                             <p>Análisis de ingresos del hotel Rainforest: RevPAR, ADR, ocupación, tendencias y
                                 alertas automáticas de mejora.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RainforestRevenueIntelligence-Dashboard-Excel">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://youtu.be/3ah8CH0h_vA">Ver demo</a>
                             </div>
                         </div>
@@ -1015,7 +1087,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/ProjectManagement.PNG"
-                                alt="Dashboard de gestión de proyectos en Power BI" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard de gestión de proyectos en Power BI" width="600" height="336"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -1025,9 +1098,9 @@
                             <p>Gestión de proyectos en tiempo real: progreso, costos, presupuestos y KPIs,
                                 conectado a una base de datos remota.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/ProjectManagement-Dashboard-PowerBI">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://youtu.be/waNBncOlGs4">Ver demo</a>
                             </div>
                         </div>
@@ -1035,7 +1108,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/ClimateWaterBalance.PNG"
-                                alt="Dashboard climatológico de la India en Python y Streamlit" loading="lazy" decoding="async" /></div>
+                                alt="Dashboard climatológico de la India en Python y Streamlit" width="600"
+                                height="357" loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -1045,9 +1119,9 @@
                             <p>Clima y balance hídrico de la India (1940-2026) por país, estado y ciudad, en un
                                 dashboard multi-página interactivo.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Climate-Water-Balance-Dashboards">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://climate-water-balance.streamlit.app/">Ver demo</a>
                             </div>
                         </div>
@@ -1055,7 +1129,8 @@
 
                     <article class="project-card reveal" data-difficulty="avanzado">
                         <div class="project-media"><img src="./Assets/Img/EarthquakeAnalysis.PNG"
-                                alt="Análisis global de sismos en Python y Marimo" loading="lazy" decoding="async" /></div>
+                                alt="Análisis global de sismos en Python y Marimo" width="600" height="269"
+                                loading="lazy" decoding="async" /></div>
                         <div class="project-body">
                             <div class="project-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
@@ -1065,9 +1140,9 @@
                             <p>Sismos mundiales de 1970 a 2026: distribución geográfica, magnitud (Mw), profundidad
                                 y evolución histórica de eventos de 5 Mw o más.</p>
                             <div class="project-links">
-                                <a class="p-link repo" target="_blank" rel="noopener"
+                                <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/GlobalEarthquakeAnalysis-Dashboards">Repositorio</a>
-                                <a class="p-link demo" target="_blank" rel="noopener"
+                                <a class="p-link demo" target="_blank" rel="noopener noreferrer"
                                     href="https://molab.marimo.io/notebooks/nb_gqPiCKyE1Hk1MfY8UgJP6a/app">Ver demo</a>
                             </div>
                         </div>
@@ -1076,12 +1151,13 @@
             </div>
         </section>
 
-        <!-- ═══════════════════════════ 06 · CONTACTO ═════════════════════ -->
-        <section id="contacto">
+        <!-- ═══════════════════════════ 06 · CONTACTO ═══════════════════════ -->
+        <section id="contacto" aria-labelledby="contacto-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="sec-kicker">06 · Contacto</span>
-                    <h2 class="sec-title">¿Convertimos tus datos en <span class="grad-text">decisiones</span>?</h2>
+                    <p class="sec-kicker">06 · Contacto</p>
+                    <h2 class="sec-title" id="contacto-title">¿Convertimos tus datos en <span
+                            class="grad-text">decisiones</span>?</h2>
                     <p class="sec-sub">Cuéntame tu caso y te responderé con una propuesta a la medida.</p>
                 </div>
 
@@ -1089,22 +1165,25 @@
                     <div class="contact-info reveal">
                         <div class="c-methods">
                             <div class="c-method">
-                                <span class="cm-ico"><svg width="20" height="20"><use href="#ico-mail" /></svg></span>
+                                <span class="cm-ico"><svg width="20" height="20" aria-hidden="true"><use
+                                            href="#ico-mail" /></svg></span>
                                 <div>
                                     <small>Email</small>
-                                    <a href="mailto:gbarrantes250689@gmail.com" target="_blank">gbarrantes250689<wbr>@gmail.com</a>
+                                    <a href="mailto:gbarrantes250689@gmail.com">gbarrantes250689<wbr>@gmail.com</a>
                                 </div>
                             </div>
                             <div class="c-method">
-                                <span class="cm-ico"><svg width="18" height="18"><use href="#ico-linkedin" /></svg></span>
+                                <span class="cm-ico"><svg width="18" height="18" aria-hidden="true"><use
+                                            href="#ico-linkedin" /></svg></span>
                                 <div>
                                     <small>LinkedIn</small>
                                     <a href="https://www.linkedin.com/in/gbarrantes25" target="_blank"
-                                        rel="noopener">/in/gbarrantes25</a>
+                                        rel="noopener noreferrer">/in/gbarrantes25</a>
                                 </div>
                             </div>
                             <div class="c-method">
-                                <span class="cm-ico"><svg width="20" height="20"><use href="#ico-pin" /></svg></span>
+                                <span class="cm-ico"><svg width="20" height="20" aria-hidden="true"><use
+                                            href="#ico-pin" /></svg></span>
                                 <div>
                                     <small>Ubicación</small>
                                     <p>Lima, Perú · UTC-5</p>
@@ -1115,27 +1194,38 @@
                         <div class="c-schedule">
                             <svg width="18" height="18" aria-hidden="true"><use href="#ico-clock" /></svg>
                             <span><strong>Horario de atención:</strong> lunes a viernes, de 9:00 a 18:00 h (hora de
-                                Lima). <wbr>Respuesta típica en menos de 24 horas hábiles.</span>
+                                Lima). Respuesta típica en menos de 24 horas hábiles.</span>
                         </div>
 
-                        <div class="social-row" style="margin-top:1.2rem">
-                            <a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener" title="GitHub"
-                                aria-label="GitHub"><svg width="20" height="20"><use href="#ico-github" /></svg></a>
-                            <a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank" rel="noopener" title="GitLab"
-                                aria-label="GitLab"><svg width="20" height="20"><use href="#ico-gitlab" /></svg></a>
-                            <a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank" rel="noopener" title="LinkedIn"
-                                aria-label="LinkedIn"><svg width="20" height="20"><use href="#ico-linkedin" /></svg></a>
-                            <a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank" rel="noopener"
-                                title="YouTube" aria-label="YouTube"><svg width="20" height="20"><use
-                                        href="#ico-youtube" /></svg></a>
-                            <a href="https://www.tiktok.com/@gbarrantes25" target="_blank" rel="noopener" title="TikTok"
-                                aria-label="TikTok"><svg width="18" height="18"><use href="#ico-tiktok" /></svg></a>
-                            <a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank" rel="noopener"
-                                title="Instagram" aria-label="Instagram"><svg width="19" height="19"><use
-                                        href="#ico-instagram" /></svg></a>
-                        </div>
+                        <ul class="social-row social-contact">
+                            <li><a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener noreferrer"
+                                    title="GitHub" aria-label="GitHub (se abre en una pestaña nueva)"><svg width="20"
+                                        height="20" aria-hidden="true"><use href="#ico-github" /></svg></a></li>
+                            <li><a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="GitLab"
+                                    aria-label="GitLab (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-gitlab" /></svg></a></li>
+                            <li><a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="LinkedIn"
+                                    aria-label="LinkedIn (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-linkedin" /></svg></a></li>
+                            <li><a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="YouTube"
+                                    aria-label="YouTube (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-youtube" /></svg></a></li>
+                            <li><a href="https://www.tiktok.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="TikTok"
+                                    aria-label="TikTok (se abre en una pestaña nueva)"><svg width="18" height="18"
+                                        aria-hidden="true"><use href="#ico-tiktok" /></svg></a></li>
+                            <li><a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="Instagram"
+                                    aria-label="Instagram (se abre en una pestaña nueva)"><svg width="19" height="19"
+                                        aria-hidden="true"><use href="#ico-instagram" /></svg></a></li>
+                        </ul>
                     </div>
 
+                    <!-- Formulario: validación en tiempo real gestionada por app.js.
+                         Cada campo lleva su mensaje de error vinculado con aria-describedby. -->
                     <form class="form-card reveal" id="contactForm" novalidate>
                         <div class="form-head">
                             <h3>Iniciar conversación</h3>
@@ -1146,49 +1236,55 @@
                             <div class="field">
                                 <label for="nombre">Nombre</label>
                                 <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required
-                                    minlength="3" autocomplete="name" />
+                                    minlength="3" autocomplete="name" aria-describedby="err-nombre" />
+                                <p class="field-error" id="err-nombre" aria-live="polite"></p>
                             </div>
                             <div class="field">
                                 <label for="email">Email</label>
                                 <input id="email" name="email" type="email" placeholder="tu@correo.com" required
-                                    autocomplete="email" />
+                                    autocomplete="email" aria-describedby="err-email" />
+                                <p class="field-error" id="err-email" aria-live="polite"></p>
                             </div>
                         </div>
 
                         <div class="field">
                             <label for="asunto">Asunto</label>
-                            <input id="asunto" name="asunto" type="text"
-                                placeholder="¿Sobre qué quieres conversar?" required minlength="5" />
+                            <input id="asunto" name="asunto" type="text" placeholder="¿Sobre qué quieres conversar?"
+                                required minlength="5" aria-describedby="err-asunto" />
+                            <p class="field-error" id="err-asunto" aria-live="polite"></p>
                         </div>
 
                         <div class="field">
                             <label for="mensaje">Mensaje</label>
                             <textarea id="mensaje" name="mensaje"
-                                placeholder="Cuéntame tu proyecto, tus datos y tus objetivos…" required
-                                minlength="10"></textarea>
+                                placeholder="Cuéntame tu proyecto, tus datos y tus objetivos…" required minlength="10"
+                                aria-describedby="err-mensaje"></textarea>
+                            <p class="field-error" id="err-mensaje" aria-live="polite"></p>
                         </div>
 
-                        <div class="field">
-                            <input type="checkbox" id="politicas" required value="aceptado" name="politicas">
-                            <label for="politicas">Acepto las <a href="privacidad.html" target="_blank">Políticas de Privacidad</a></label>
+                        <div class="field field-check">
+                            <input type="checkbox" id="politicas" required value="aceptado" name="politicas"
+                                aria-describedby="err-politicas" />
+                            <label for="politicas">Acepto las <a href="privacidad.html" target="_blank"
+                                    rel="noopener noreferrer">Políticas de Privacidad</a></label>
+                            <p class="field-error" id="err-politicas" aria-live="polite"></p>
                         </div>
 
-                        <button class="btn btn-primary" type="submit" id="submitBtn"
-                            style="width:100%">Enviar mensaje</button>
+                        <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Enviar mensaje</button>
                     </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ════════════════════════════════ FOOTER ═══════════════════════════ -->
+    <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="f-brand reveal">
-                    <a class="brand" href="#inicio">
+                    <a class="brand" href="#inicio" aria-label="Giancarlo Barrantes — volver al inicio">
                         <span class="brand-logo"><img src="./Assets/Img/Vector-logo.svg"
-                                alt="Logo de Giancarlo Barrantes" decoding="async" /></span>
+                                alt="Logo de Giancarlo Barrantes" width="34" height="34" decoding="async" /></span>
                         <span class="brand-name">
                             <strong>Giancarlo Barrantes</strong>
                             <span>BI &amp; Data Consulting</span>
@@ -1198,7 +1294,7 @@
                         datos para empresas que deciden con evidencia.</p>
                 </div>
 
-                <div class="reveal" style="--d:.08s">
+                <nav class="f-nav reveal" style="--d:.08s" aria-label="Navegación del pie de página">
                     <p class="f-title">Navegación</p>
                     <ul class="f-links">
                         <li><a href="#sobre">Sobre mí</a></li>
@@ -1208,7 +1304,7 @@
                         <li><a href="#proyectos">Proyectos</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>
-                </div>
+                </nav>
 
                 <div class="reveal" style="--d:.16s">
                     <p class="f-title">Contacto</p>
@@ -1216,22 +1312,31 @@
                         <a href="mailto:gbarrantes250689@gmail.com">gbarrantes250689<wbr>@gmail.com</a>
                         <span>Lima, Perú · UTC-5</span>
                         <span>Lun - Vie · 9:00 - 18:00 h</span>
-                        <div class="social-row">
-                            <a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener" title="GitHub"
-                                aria-label="GitHub"><svg width="20" height="20"><use href="#ico-github" /></svg></a>
-                            <a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank" rel="noopener" title="GitLab"
-                                aria-label="GitLab"><svg width="20" height="20"><use href="#ico-gitlab" /></svg></a>
-                            <a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank" rel="noopener" title="LinkedIn"
-                                aria-label="LinkedIn"><svg width="20" height="20"><use href="#ico-linkedin" /></svg></a>
-                            <a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank" rel="noopener"
-                                title="YouTube" aria-label="YouTube"><svg width="20" height="20"><use
-                                        href="#ico-youtube" /></svg></a>
-                            <a href="https://www.tiktok.com/@gbarrantes25" target="_blank" rel="noopener" title="TikTok"
-                                aria-label="TikTok"><svg width="20" height="20"><use href="#ico-tiktok" /></svg></a>
-                            <a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank" rel="noopener"
-                                title="Instagram" aria-label="Instagram"><svg width="20" height="20"><use
-                                        href="#ico-instagram" /></svg></a>
-                        </div>
+                        <ul class="social-row">
+                            <li><a href="https://github.com/Gbarrantes25" target="_blank" rel="noopener noreferrer"
+                                    title="GitHub" aria-label="GitHub (se abre en una pestaña nueva)"><svg width="20"
+                                        height="20" aria-hidden="true"><use href="#ico-github" /></svg></a></li>
+                            <li><a class="gitlab" href="https://gitlab.com/Gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="GitLab"
+                                    aria-label="GitLab (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-gitlab" /></svg></a></li>
+                            <li><a href="https://www.linkedin.com/in/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="LinkedIn"
+                                    aria-label="LinkedIn (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-linkedin" /></svg></a></li>
+                            <li><a class="yt" href="https://www.youtube.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="YouTube"
+                                    aria-label="YouTube (se abre en una pestaña nueva)"><svg width="20" height="20"
+                                        aria-hidden="true"><use href="#ico-youtube" /></svg></a></li>
+                            <li><a href="https://www.tiktok.com/@gbarrantes25" target="_blank"
+                                    rel="noopener noreferrer" title="TikTok"
+                                    aria-label="TikTok (se abre en una pestaña nueva)"><svg width="18" height="18"
+                                        aria-hidden="true"><use href="#ico-tiktok" /></svg></a></li>
+                            <li><a class="ig" href="https://www.instagram.com/gbarrantes25/" target="_blank"
+                                    rel="noopener noreferrer" title="Instagram"
+                                    aria-label="Instagram (se abre en una pestaña nueva)"><svg width="19" height="19"
+                                        aria-hidden="true"><use href="#ico-instagram" /></svg></a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -1242,13 +1347,19 @@
                     <p>Todos los derechos reservados.</p>
                 </div>
                 <div class="f-legal">
-                    <a href="terminos.html" target="_blank">Términos y Condiciones</a>
-                    <a href="privacidad.html" target="_blank">Política de Privacidad</a>
+                    <a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
+                    <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Botón volver arriba -->
+    <button class="to-top" id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba">
+        <svg width="18" height="18" aria-hidden="true"><use href="#ico-arrow-up" /></svg>
+    </button>
+
+    <!-- Contenedor de notificaciones (toasts) -->
     <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 
 </body>
