@@ -2146,7 +2146,7 @@ footer {
 }
 
 .f-brand p {
-  margin-top: .9rem;
+  /*margin-top: .9rem;*/
   font-size: .86rem;
   color: var(--muted);
   max-width: 34ch;
@@ -2171,7 +2171,7 @@ footer {
 }
 
 .f-links a {
-  font-size: .88rem;
+  font-size: clamp(0.64rem, 1.5vw, 0.86rem);
   color: var(--muted);
   transition: color var(--tr), padding-left var(--tr);
 }
@@ -2185,7 +2185,7 @@ footer {
   display: flex;
   flex-direction: column;
   gap: .55rem;
-  font-size: .86rem;
+  font-size: clamp(0.64rem, 1.5vw, 0.86rem);
   color: var(--muted);
 }
 
@@ -2217,7 +2217,7 @@ footer {
   gap: 1rem;
   padding: 1.3rem 0;
   border-top: 1px solid var(--stroke);
-  font-size: .78rem;
+  font-size: clamp(0.6rem, 1.5vw, 0.78rem);
   color: var(--faint);
 }
 
@@ -2337,11 +2337,11 @@ footer {
   }
 
   .brand-name strong{
-    font-size: 1rem;
+    font-size: 0.99rem;
   }
 
   .brand-name span{
-    font-size: 0.6rem;
+    font-size: 0.58rem;
   }
 
   .projects-grid {
@@ -2490,9 +2490,9 @@ footer {
     justify-content: space-around;
   }
 
-  .footer-grid .reveal a{
+  /*.footer-grid .reveal a{
     font-size: 0.86rem;
-  }
+  }*/
   
   .f-brand :is(p){
     font-size: 0.7rem;
@@ -2697,18 +2697,19 @@ footer {
 
   .f-brand p{
     margin: 0;
-    text-align: justify;
+    text-align: center;
     hyphens: auto;
-    font-size: 0.85rem;
+    font-size: clamp(0.64rem, 1.5vw, 0.86rem);
+    max-width: 100%;
   }
 
-  .f-brand strong{
+  /*.f-brand strong{
     font-size: 1.5rem;
   }
   
   .f-brand span{
     font-size: 0.9rem;
-  }
+  }*/
 
   .f-meta{
     display: flex;
@@ -2822,11 +2823,6 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  .f-brand p {
-    text-align: justify;
-    hyphens: auto;
   }
 
   .f-derechos{
@@ -2968,10 +2964,7 @@ footer {
   }
 
   .footer-grid .f-brand > p{
-    width: 100%;
     font-size: 0.8rem;
-    text-align: justify;
-    hyphens: auto;
   }
 
   .hero-trust {
@@ -2982,14 +2975,6 @@ footer {
   .footer-bottom span:not(#year){
     display: block;
     max-width: 200px;
-  }
-
-  .f-brand strong{
-    font-size: 1.5rem;
-  }
-
-  .f-brand span{
-    font-size: 0.9rem;
   }
 
   .f-links{
