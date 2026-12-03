@@ -1954,7 +1954,7 @@ section {
   top: 0;
   left: 2rem;
   right: 2rem;
-  height: 2px;
+  height: 4px;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .75), rgba(255, 92, 173, .65), transparent);/*var(--grad);*/
 }
@@ -2632,9 +2632,9 @@ footer {
     top: 0;
     left: 1.4rem;
     right: 1.4rem;
-    height: 2px;
+    height: 3px;
     border-radius: 2px;
-    background: var(--grad);
+    background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .75), rgba(255, 92, 173, .65), transparent);/*var(--grad);*/
   }
 
   .projects-grid,
