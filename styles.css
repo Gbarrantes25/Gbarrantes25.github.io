@@ -813,7 +813,7 @@ h4 {
 
 .hero h1 {
     margin: 1.4rem 0 1.2rem;
-    font-size: clamp(2.3rem, 5vw, var(--fs-h1));
+    font-size: clamp(2rem, 5vw, var(--fs-h1));
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.015em;
