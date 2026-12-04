@@ -2349,7 +2349,7 @@ section {
 
 .c-method a,
 .c-method p {
-    font-size: clamp(0.9rem,0.85vw,1rem);
+    font-size: clamp(0.8rem,0.85vw,1rem);
     font-weight: 500;
     overflow-wrap: break-word;
 }
@@ -2404,7 +2404,7 @@ section {
 .form-head {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: .5rem;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 1.5rem;
@@ -2528,7 +2528,7 @@ section {
 .field-check label {
     margin: 0;
     display: inline;
-    font-size: .9rem;
+    font-size: clamp(.8rem,2vw,.9rem);
     letter-spacing: .02em;
     text-transform: none;
     font-family: var(--font-body);
