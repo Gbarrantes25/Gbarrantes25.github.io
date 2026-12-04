@@ -1935,6 +1935,7 @@ section {
         text-align: left;
         gap: 1.6rem;
         padding: 1.6rem 1.8rem;
+        justify-items: flex-start;
     }
 }
 
