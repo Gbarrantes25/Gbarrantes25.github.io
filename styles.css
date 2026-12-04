@@ -967,7 +967,7 @@ h4 {
 
 .console-bar .console-title {
     margin-left: .6rem;
-    font-size: clamp(.5rem, 2vw, .7rem);
+    font-size: clamp(.45rem, 2vw, .7rem);
     letter-spacing: .16em;
     color: var(--muted);
     text-transform: uppercase;
@@ -975,7 +975,7 @@ h4 {
 
 .console-bar .console-tag {
     margin-left: auto;
-    font-size: clamp(.5rem, 2vw, .7rem);
+    font-size: clamp(.45rem, 2vw, .7rem);
     letter-spacing: .14em;
     color: var(--turq);
     text-transform: uppercase;
@@ -1105,7 +1105,7 @@ h4 {
 
 .bar-col .bar-label {
     font-family: var(--font-mono);
-    font-size: clamp(.5,.85vw,.56rem);
+    font-size: clamp(.5rem,2vw,.56rem);
     letter-spacing: .05em;
     color: var(--faint);
     text-align: center;
