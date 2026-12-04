@@ -1444,8 +1444,8 @@ section {
 .social-row a {
     display: grid;
     place-items: center;
-    width: clamp(32px, 2vw, 44px);
-    height: clamp(32px, 2vw, 44px);
+    width: clamp(30px, 2vw, 44px);
+    height: clamp(30px, 2vw, 44px);
     border-radius: var(--r-sm);
     background: var(--panel-2);
     border: 1px solid var(--stroke);
