@@ -1316,6 +1316,126 @@ section {
     padding: 14px;
 }
 
+/* — Iconos flotantes: procesos de BI y análisis de datos —
+   Capa 100% decorativa (aria-hidden, pointer-events: none) que rodea
+   el aro del logo. Flota con animaciones de solo transform/opacity
+   (hilo de composición) y entra escalonada junto al reveal de la
+   tarjeta. Posiciones en % y tamaños con clamp(): se adaptan a la
+   tarjeta a lo ancho (móvil) o a media anchura (≥960px). */
+.b-logo .float-icons {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.f-ico {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    translate: -50% -50%;
+    width: var(--s, clamp(30px, 3vw, 44px));
+    height: var(--s, clamp(30px, 3vw, 44px));
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--stroke-2);
+    color: var(--c, var(--azul));
+    box-shadow: var(--glow, 0 12px 28px -12px rgba(76, 141, 255, .5)),
+        inset 0 1px 0 rgba(255, 255, 255, .07);
+    animation: f-float var(--t, 6s) ease-in-out var(--fd, 0s) infinite;
+    will-change: transform;
+}
+
+/* Posición sobre el tarjetero + color de marca y brillo por icono */
+.fi-1 {
+    top: 15%;
+    left: 13%;
+    --c: var(--azul);
+    --glow: 0 12px 28px -12px rgba(76, 141, 255, .55);
+}
+
+.fi-2 {
+    top: 17%;
+    left: 86%;
+    --c: var(--turq);
+    --glow: 0 12px 28px -12px rgba(46, 230, 200, .5);
+    --s: clamp(34px, 3.6vw, 50px);
+}
+
+.fi-3 {
+    top: 47%;
+    left: 91%;
+    --c: var(--purp);
+    --glow: 0 12px 28px -12px rgba(167, 139, 250, .5);
+}
+
+.fi-4 {
+    top: 80%;
+    left: 79%;
+    --c: var(--magenta);
+    --glow: 0 12px 28px -12px rgba(255, 92, 173, .5);
+    --s: clamp(26px, 2.7vw, 38px);
+}
+
+.fi-5 {
+    top: 83%;
+    left: 15%;
+    --c: var(--azul);
+    --glow: 0 12px 28px -12px rgba(76, 141, 255, .55);
+}
+
+.fi-6 {
+    top: 49%;
+    left: 9%;
+    --c: var(--turq);
+    --glow: 0 12px 28px -12px rgba(46, 230, 200, .5);
+    --s: clamp(28px, 2.9vw, 40px);
+}
+
+/* En pantallas muy estrechas se recogen un poco hacia dentro */
+@media (max-width: 400px) {
+
+    .fi-3 {
+        left: 88%;
+    }
+
+    .fi-6 {
+        left: 12%;
+    }
+}
+
+@keyframes f-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(calc(var(--r, 0deg) + 4deg));
+    }
+}
+
+/* Entrada: "pop" escalonado cuando la tarjeta entra en pantalla;
+   después arranca la flotación (mismo ritmo con --fd desfasado) */
+.b-logo.reveal.in .f-ico {
+    animation:
+        f-pop .5s cubic-bezier(.34, 1.56, .64, 1) var(--fd, 0s) both,
+        f-float var(--t, 6s) ease-in-out calc(var(--fd, 0s) + .5s) infinite;
+}
+
+@keyframes f-pop {
+    from {
+        opacity: 0;
+        transform: scale(.35);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 .b-kpi {
     display: flex;
     flex-direction: column;
@@ -1978,6 +2098,8 @@ section {
 }
 
 .step {
+    --sc: var(--azul);
+    --sc-in: var(--azul);
     position: relative;
     padding: 1.7rem 1.5rem;
     background: var(--panel);
@@ -2000,6 +2122,7 @@ section {
 }
 
 .step .step-ico {
+    position: relative;
     margin: 1rem 0 1.1rem;
     display: grid;
     place-items: center;
@@ -2008,7 +2131,35 @@ section {
     border-radius: 13px;
     background: var(--panel-2);
     border: 1px solid var(--stroke-2);
-    color: var(--azul);
+    color: var(--sc);
+}
+
+.step .step-ico::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sc);
+    box-shadow: 0 0 0 2px var(--bg-1), 0 0 12px var(--sc);
+    animation: led-pulse 2.4s ease-in-out infinite;
+}
+
+.step:nth-child(2) {
+    --sc: var(--turq);
+    --sc-in: var(--turq);
+}
+
+.step:nth-child(3) {
+    --sc: var(--purp);
+    --sc-in: var(--purp);
+}
+
+.step:nth-child(4) {
+    --sc: var(--magenta);
+    --sc-in: var(--magenta);
 }
 
 .step:nth-child(2) .step-ico {
@@ -2031,6 +2182,20 @@ section {
 .step p {
     font-size: .84rem;
     color: var(--muted);
+}
+
+@keyframes led-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .35;
+        transform: scale(.7);
+    }
 }
 
 @media (min-width: 640px) {
