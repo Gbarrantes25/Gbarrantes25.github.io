@@ -2364,50 +2364,30 @@ section {
     text-transform: uppercase;
     padding: .32rem .75rem;
     border-radius: var(--r-full);
-    border: 1px solid;
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    border: 1.5px solid;
 }
 
 .diff-badge.basico {
     color: var(--turq);
     border-color: rgba(46, 230, 200, .4);
-    /*background: rgba(46, 230, 200, .08);*/
     background: rgba(0, 0, 0, .95);
 
-}
-
-.project-card:hover .diff-badge.basico{
-    transform: scale(1.03);
-    background: rgba(0, 0, 0, .85);
 }
 
 
 .diff-badge.intermedio {
     color: var(--azul);
     border-color: rgba(76, 141, 255, .4);
-    /*background: rgba(76, 141, 255, .08);*/
-    background: rgba(0, 0, 0, .95);
+    background: rgba(76, 141, 255, .08);
 }
 
-.project-card:hover .diff-badge.intermedio{
-    transform: scale(1.03);
-    background: rgba(0, 0, 0, .85);
-}
 
 .diff-badge.avanzado {
     color: var(--magenta);
     border-color: rgba(255, 92, 173, .4);
-    /*background: rgba(255, 92, 173, .08);*/
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(255, 92, 173, .08);
 }
 
-.project-card:hover .diff-badge.avanzado{
-    transform: scale(1.03);
-    background: rgba(0, 0, 0, .85);
-}
 
 .project-stack {
     display: flex;
