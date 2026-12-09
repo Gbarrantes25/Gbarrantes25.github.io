@@ -404,9 +404,9 @@
             const top = ranking.slice(0, 6);
             const max = top[0][1];
             bars.innerHTML = top.map(([t, n]) =>
-                '<div class="bar-col"><span class="bar-val">' + n + '</span>' +
-                '<span class="bar" style="--h:' + Math.max(6, Math.round(n / max * 100)) + '%"></span>' +
-                '<span class="bar-label">' + t + '</span></div>'
+                '<div class="bar-row"><span class="bar-label">' + t + '</span>' +
+                '<span class="bar-track"><span class="bar" style="--w:' + Math.max(6, Math.round(n / max * 100)) + '%"></span>' +
+                '<span class="bar-val">' + n + '</span></span></div>'
             ).join('');
             bars.setAttribute('aria-label', 'Proyectos por herramienta: ' +
                 top.map(([t, n]) => techLabel(t) + ' ' + n).join(', '));

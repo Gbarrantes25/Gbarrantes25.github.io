@@ -1070,51 +1070,105 @@ h4 {
     }
 }
 
+/* — Gráfico de barras HORIZONTALES estilo terminal —
+   La malla del contenedor alinea en columnas etiqueta y riel (el ancho
+   de la columna 1 se define con la etiqueta MÁS larga, igual que en una
+   tabla). .bar-row solo agrupa semánticamente: display:contents hace que
+   sus hijos pasen a la malla del padre. */
 .bars-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: .2rem;
-    height: 118px;
-    padding-top: .4rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    row-gap: .55rem;
+    padding-top: .45rem;
 }
 
-.bar-col {
-    flex: 1;
+.bar-row {
+    display: contents;
+}
+
+/* Etiqueta: alineada a la derecha, pegada al inicio de su barra */
+.bar-row .bar-label {
+    justify-self: end;
+    padding-right: .8rem;
+    font-family: var(--font-mono);
+    font-size: clamp(.52rem, 1.8vw, .6rem);
+    letter-spacing: .06em;
+    color: var(--faint);
+    white-space: nowrap;
+}
+
+/* Riel: reserva a la derecha el hueco del valor para que el 100% no
+   lo empuje fuera del panel; el propio valor viaja pegado a la barra. */
+.bar-track {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: .45rem;
-    height: 100%;
-    justify-content: flex-end;
+    gap: .5rem;
+    height: 18px;
+    padding-right: 1.7rem;
+}
+
+/* Rastro tenue que marca el dominio 0 → 100% (hasta donde llega la
+   barra, sin invadir la zona reservada al valor) */
+.bar-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: calc(1.7rem + .5rem);
+    top: 50%;
+    height: 6px;
+    transform: translateY(-50%);
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, .05);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .045);
 }
 
 .bar {
-    width: 100%;
-    max-width: 46px;
-    border-radius: 6px 6px 3px 3px;
-    background: linear-gradient(180deg, #4df1d6 0%, #2ee6c8 46%, #0d8fa3 100%);
-    box-shadow: 0 0 18px rgba(46, 230, 200, .26);
-    height: 0;
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 0;
+    height: 13px;
+    border-radius: var(--r-full);
+    background: linear-gradient(90deg, #0d8fa3 0%, #2ee6c8 55%, #4df1d6 100%);
+    box-shadow: 0 0 16px rgba(46, 230, 200, .25);
     opacity: .92;
-    transition: height 1.1s cubic-bezier(.22, 1, .36, 1);
+    transition: width 1.1s cubic-bezier(.22, 1, .36, 1);
 }
 
 .bars-chart.done .bar {
-    height: var(--h);
+    width: var(--w);
 }
 
-.bar-col .bar-label {
-    font-family: var(--font-mono);
-    font-size: clamp(.5rem,2vw,.56rem);
-    letter-spacing: .05em;
-    color: var(--faint);
-    text-align: center;
+/* Punta luminosa que viaja con el extremo de la barra */
+.bar::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    right: 2px;
+    width: 3px;
+    border-radius: var(--r-full);
+    background: #c9fff4;
+    box-shadow: 0 0 9px rgba(180, 255, 241, .85);
 }
 
-.bar-col .bar-val {
+/* Cascada: cada barra arranca un paso después que la anterior, como
+   filas que van "cargando" en pantalla */
+.bar-row:nth-child(2) .bar { transition-delay: .07s; }
+.bar-row:nth-child(3) .bar { transition-delay: .14s; }
+.bar-row:nth-child(4) .bar { transition-delay: .21s; }
+.bar-row:nth-child(5) .bar { transition-delay: .28s; }
+.bar-row:nth-child(6) .bar { transition-delay: .35s; }
+
+/* Valor: mono, con el mismo verde-agua del acento de la consola */
+.bar-row .bar-val {
     font-family: var(--font-mono);
-    font-size: .62rem;
-    color: var(--muted);
+    font-size: .66rem;
+    line-height: 1;
+    color: var(--turq);
+    text-shadow: 0 0 10px rgba(46, 230, 200, .4);
 }
 
 .console-hint {
@@ -1345,6 +1399,7 @@ section {
     animation: f-float var(--t, 6s) ease-in-out var(--fd, 0s) infinite;
     will-change: transform;
 }
+
 
 /* Posición sobre el tarjetero + color de marca y brillo por icono */
 .fi-1 {
@@ -2204,7 +2259,7 @@ section {
     }
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 940px) {
     .process-track {
         grid-template-columns: repeat(4, 1fr);
     }
@@ -2217,7 +2272,7 @@ section {
         right: -1rem;
         width: calc(1rem + 2px);
         height: 2px;
-        background: var(--grad);
+        background: var(--turq);
         opacity: .5;
     }
 
@@ -2310,24 +2365,48 @@ section {
     padding: .32rem .75rem;
     border-radius: var(--r-full);
     border: 1px solid;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 .diff-badge.basico {
     color: var(--turq);
     border-color: rgba(46, 230, 200, .4);
-    background: rgba(46, 230, 200, .08);
+    /*background: rgba(46, 230, 200, .08);*/
+    background: rgba(0, 0, 0, .95);
+
 }
+
+.project-card:hover .diff-badge.basico{
+    transform: scale(1.03);
+    background: rgba(0, 0, 0, .85);
+}
+
 
 .diff-badge.intermedio {
     color: var(--azul);
     border-color: rgba(76, 141, 255, .4);
-    background: rgba(76, 141, 255, .08);
+    /*background: rgba(76, 141, 255, .08);*/
+    background: rgba(0, 0, 0, .95);
+}
+
+.project-card:hover .diff-badge.intermedio{
+    transform: scale(1.03);
+    background: rgba(0, 0, 0, .85);
 }
 
 .diff-badge.avanzado {
     color: var(--magenta);
     border-color: rgba(255, 92, 173, .4);
-    background: rgba(255, 92, 173, .08);
+    /*background: rgba(255, 92, 173, .08);*/
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.project-card:hover .diff-badge.avanzado{
+    transform: scale(1.03);
+    background: rgba(0, 0, 0, .85);
 }
 
 .project-stack {
