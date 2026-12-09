@@ -2370,7 +2370,7 @@ section {
 .diff-badge.basico {
     color: var(--turq);
     border-color: rgba(46, 230, 200, .4);
-    background: rgba(0, 0, 0, .95);
+    background: rgba(76, 225, 255, .08);
 
 }
 
