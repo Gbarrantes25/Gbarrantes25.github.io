@@ -1134,11 +1134,11 @@ h4 {
     background: linear-gradient(90deg, #0d8fa3 0%, #2ee6c8 55%, #4df1d6 100%);
     box-shadow: 0 0 16px rgba(46, 230, 200, .25);
     opacity: .92;
-    transition: width 1.1s cubic-bezier(.22, 1, .36, 1);
+    transition: width 1.2s cubic-bezier(.22, 1, .36, 1);
 }
 
 .bars-chart.done .bar {
-    width: var(--w);
+    width: var(--w); 
 }
 
 /* Punta luminosa que viaja con el extremo de la barra */
@@ -1161,6 +1161,7 @@ h4 {
 .bar-row:nth-child(4) .bar { transition-delay: .21s; }
 .bar-row:nth-child(5) .bar { transition-delay: .28s; }
 .bar-row:nth-child(6) .bar { transition-delay: .35s; }
+
 
 /* Valor: mono, con el mismo verde-agua del acento de la consola */
 .bar-row .bar-val {
@@ -2301,6 +2302,7 @@ section {
     border-radius: var(--r-lg);
     overflow: hidden;
     transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr), opacity .4s;
+    position: relative;
 }
 
 .project-card:hover {
@@ -2365,27 +2367,36 @@ section {
     padding: .32rem .75rem;
     border-radius: var(--r-full);
     border: 1.5px solid;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, .9);
+}
+
+.project-card:hover .diff-badge{
+    transform: scale(1.03);
+    background: #000;
 }
 
 .diff-badge.basico {
     color: var(--turq);
     border-color: rgba(46, 230, 200, .4);
-    background: rgba(76, 225, 255, .08);
-
+    /*background: rgba(76, 225, 255, .08);*/
 }
 
 
 .diff-badge.intermedio {
-    color: var(--azul);
+    color: #49a4ff;/*var(--azul);*/
     border-color: rgba(76, 141, 255, .4);
-    background: rgba(76, 141, 255, .08);
+    /*background: rgba(76, 141, 255, .08);*/
 }
 
 
 .diff-badge.avanzado {
-    color: var(--magenta);
+    color: #ff6b6b; /*var(--magenta);*/
     border-color: rgba(255, 92, 173, .4);
-    background: rgba(255, 92, 173, .08);
+    /*background: rgba(255, 92, 173, .08);*/
 }
 
 
