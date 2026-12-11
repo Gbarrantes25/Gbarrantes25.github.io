@@ -3655,8 +3655,12 @@ html.menu-open .chat-w {
         animation-duration: .45s;
     }
 
+    /* La barra crece por su WIDTH (su altura es fija). El valor anterior
+       ("height") anulaba la transición real y las barras aparecían de
+       golpe en Android: se conserva la misma curva del escritorio con
+       la mitad de la duración (modo ligero), visible y sincronizada. */
     .bar {
-        transition: height .4s ease;
+        transition: width .6s cubic-bezier(.22, 1, .36, 1);
     }
 
     .toast {
