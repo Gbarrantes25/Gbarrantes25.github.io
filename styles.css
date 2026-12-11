@@ -108,6 +108,7 @@
     --z-content: 1;
     --z-nav: 1000;
     --z-totop: 1400;
+    --z-chat: 1450;
     --z-toast: 1500;
     --z-skip: 2000;
 
@@ -2900,10 +2901,12 @@ section {
     }
 }
 
-/* — Botón volver arriba — */
+/* — Botón volver arriba —
+   Comparte esquina con la burbuja del chat: se sitúa a su izquierda
+   (chat 56px + .7rem de aire) en vez de apilarse en vertical. */
 .to-top {
     position: fixed;
-    right: 1.4rem;
+    right: calc(1.4rem + 3.5rem + .7rem);
     bottom: 1.4rem;
     z-index: var(--z-totop);
     display: grid;
@@ -2936,6 +2939,7 @@ section {
     border-color: rgba(46, 230, 200, .45);
     transform: translateY(-3px);
 }
+
 
 /* Con el menú móvil abierto, el botón no debe flotar sobre el panel */
 html.menu-open .to-top {
@@ -3151,10 +3155,455 @@ footer {
     }
 }
 
+/* ════════════════════════════════════════════════════════════════════════
+   20 · WIDGET DE CHAT FLOTANTE
+   Burbuja fija (abajo a la derecha) que despliega un panel con el mismo
+   formulario de Contacto (ids ch-*, mismas clases .field). app.js añade
+   la clase .chat-open a <html> y alterna inert/aria-hidden del panel.
+   Cierre: botón ×, Escape, clic fuera o de nuevo la burbuja.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* — Burbuja de apertura (FAB) — */
+.chat-fab {
+    position: fixed;
+    right: 1.4rem;
+    /* Fallback sin env() + valor real (iPhone con notch) */
+    bottom: 1.4rem;
+    bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-chat);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: #fff;
+    background: linear-gradient(135deg, #4c8dff, #7c6bff 48%, #ff5cad);
+    /*background: linear-gradient(135deg, #4c8dff 0%, #2ee6c8 52%, #a78bfa 100%);*/
+    background-size: 160% 160%;
+    border: .7px solid rgba(255, 255, 255, .22);
+    border-radius: var(--r-full);
+    box-shadow: 0 14px 40px rgba(46, 230, 200, .26);
+    cursor: pointer;
+    transition:
+        transform var(--tr-bounce),
+        box-shadow var(--tr),
+        background-position var(--tr),
+        opacity var(--tr),
+        visibility 0s var(--tr);
+}
+
+.chat-fab:hover,
+.chat-fab:focus-visible {
+    transform: translateY(-3px) scale(1.04);
+    background-position: 100% 50%;
+    /*box-shadow: 0 18px 48px rgba(46, 230, 200, .4);*/
+    box-shadow: 0 14px 44px rgba(255, 92, 173, .2);
+}
+
+/* Los dos iconos apilados en la misma celda: se intercambian al abrir */
+.chat-fab-ico {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.chat-fab-ico svg {
+    grid-area: 1 / 1;
+    transition: transform var(--tr-bounce), opacity .2s ease;
+}
+
+.chat-fab-ico .ico-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.55);
+}
+
+html.chat-open .chat-fab-ico .ico-open {
+    opacity: 0;
+    transform: rotate(90deg) scale(.55);
+}
+
+html.chat-open .chat-fab-ico .ico-close {
+    opacity: 1;
+    transform: none;
+}
+
+/* Punto de notificación: late hasta que el chat se abre por primera vez */
+.chat-fab-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 11px;
+    height: 11px;
+    background: var(--faint);
+    border: 2px solid var(--bg-0);
+    border-radius: var(--r-full);
+    animation: chat-dot 2.2s ease-in-out infinite;
+}
+
+.chat-fab.seen .chat-fab-dot,
+html.chat-open .chat-fab-dot {
+    display: none;
+}
+
+@keyframes chat-dot {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+/* Tooltip de escritorio (en táctil no hay :hover fiable) */
+.chat-fab-tip {
+    position: absolute;
+    right: calc(100% + .85rem);
+    top: 50%;
+    transform: translateY(-50%) translateX(8px);
+    padding: .5rem .8rem;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    color: var(--text);
+    background: rgba(10, 14, 24, .96);
+    border: 1px solid var(--stroke-2);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--tr), transform var(--tr);
+}
+
+.chat-fab:hover .chat-fab-tip,
+.chat-fab:focus-visible .chat-fab-tip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.chat-fab-tip .t-close {
+    display: none;
+}
+
+html.chat-open .chat-fab-tip .t-open {
+    display: none;
+}
+
+html.chat-open .chat-fab-tip .t-close {
+    display: inline;
+}
+
+@media (hover: none) {
+    .chat-fab-tip {
+        display: none;
+    }
+}
+
+/* — Panel del chat — */
+.chat-w {
+    position: fixed;
+    right: 1.4rem;
+    bottom: 5.5rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-chat);
+    display: flex;
+    flex-direction: column;
+    width: min(25rem, calc(100vw - 2.8rem));
+    /* Altura tope: nunca sobresale del viewport (dvh se ajusta al teclado
+       móvil). 41rem deja ver el formulario completo en pantallas ≥ 800px. */
+    max-height: min(41rem, calc(100vh - 8rem));
+    max-height: min(41rem, calc(100dvh - 8rem));
+    background: rgba(7, 11, 21, .97);
+    border: 1px solid var(--stroke-2);
+    border-radius: var(--r-lg);
+    box-shadow: 0 32px 80px -18px rgba(0, 0, 0, .72);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(.96);
+    transform-origin: bottom right;
+    transition:
+        opacity var(--tr),
+        transform var(--tr-bounce),
+        visibility 0s var(--tr);
+}
+
+html.chat-open .chat-w {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+        opacity var(--tr),
+        transform var(--tr-bounce),
+        visibility 0s 0s;
+}
+
+/* Con el menú móvil abierto, el chat no flota sobre el panel */
+html.menu-open .chat-fab,
+html.menu-open .chat-w {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* — Cabecera del panel — */
+.chat-w-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    flex-shrink: 0;
+    padding: .95rem 1.05rem;
+    background: rgba(255, 255, 255, .03);
+    border-bottom: 1px solid var(--stroke);
+}
+
+/* Filo degradado de marca, a juego con .form-card::before */
+.chat-w-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(76, 141, 255, .8), rgba(46, 230, 200, .7), rgba(255, 92, 173, .65), transparent);
+}
+
+.chat-w-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0.5px solid var(--stroke-2);
+    border-radius: var(--r-full);
+}
+
+.chat-w-id {
+    display: flex;
+    flex-direction: column;
+    gap: .12rem;
+    min-width: 0;
+}
+
+.chat-w-id strong {
+    font-size: .8rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-w-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .42rem;
+    font-size: .7rem;
+    color: var(--muted);
+}
+
+.chat-w-status i {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: var(--r-full);
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+}
+
+/* Fuera de horario: app.js replica consultorDisponible() aquí */
+.chat-w-status.off i {
+    background: var(--faint);
+    box-shadow: none;
+}
+
+.chat-w-close {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--r-full);
+    cursor: pointer;
+    transition: color var(--tr), border-color var(--tr), background-color var(--tr);
+}
+
+.chat-w-close:hover,
+.chat-w-close:focus-visible {
+    color: var(--text);
+    border-color: var(--stroke-2);
+    background: rgba(255, 255, 255, .05);
+}
+
+/* — Cuerpo del panel (se desplaza; el header queda fijo) — */
+.chat-w-body {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.05rem 1.05rem 1.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 217, 246, .8) transparent;
+}
+
+.chat-w-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-w-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .16);
+    border-radius: 4px;
+}
+
+/* — Burbujas de conversación — */
+.chat-w-msgs {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.chat-msg {
+    align-self: flex-start;
+    max-width: 88%;
+    padding: .58rem .85rem;
+    font-size: .8rem;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--stroke);
+    border-radius: 14px 14px 14px 4px;
+    animation: chat-msg-in .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.chat-w-msgs .chat-msg:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.chat-msg b {
+    color: var(--turq);
+    font-weight: 600;
+}
+
+@keyframes chat-msg-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Confirmación dentro del chat tras enviar (app.js añade .show) */
+.chat-ok {
+    display: none;
+    align-self: flex-start;
+    align-items: center;
+    gap: .5rem;
+    max-width: 88%;
+    padding: .58rem .85rem;
+    font-size: .8rem;
+    line-height: 1.4;
+    color: var(--ok);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-line);
+    border-radius: 14px 14px 14px 4px;
+}
+
+.chat-ok.show {
+    display: inline-flex;
+    animation: chat-msg-in .35s ease both;
+}
+
+.chat-ok svg {
+    flex-shrink: 0;
+    color: var(--ok);
+}
+
+/* — Formulario: mismas reglas que Contacto, versión compacta — */
+.chat-w-form .field {
+    margin-bottom: .85rem;
+}
+
+.chat-w-form .field input,
+.chat-w-form .field textarea {
+    padding: .68rem .85rem;
+    font-size: .88rem;
+    background: rgba(0, 0, 0, .35);
+}
+
+.chat-w-form .field textarea {
+    min-height: 88px;
+}
+
+.chat-w-form .field label {
+    font-size: .6rem;
+    font-style: var(--font-mono);
+}
+
+.chat-w-form .field label[for="ch-politicas"] {
+    font-size: 0.8rem;
+    font-style: var(--font-mono);
+}
+
+.chat-w-form .btn {
+    padding: .8rem 1.4rem;
+    font-size: .88rem;
+}
+
+/* — Escritorio: con el chat abierto, los toasts saltan a su izquierda — */
+@media (min-width: 640px) {
+    html.chat-open .toast-zone {
+        right: calc(1.4rem + 25rem + 1rem);
+        max-width: min(380px, calc(100vw - 2.8rem - 26rem));
+    }
+}
+
+/* — Móvil: burbuja y panel más pegados al borde, a pantalla casi completa — */
+@media (max-width: 640px) {
+    .chat-fab {
+        right: 1rem;
+        bottom: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        width: 52px;
+        height: 52px;
+    }
+
+    .to-top {
+        right: calc(1rem + 3.25rem + .6rem);
+    }
+
+    .chat-w {
+        right: 1rem;
+        width: calc(100vw - 2rem);
+        bottom: calc(1rem + 3.25rem + .5rem);
+        bottom: calc(1rem + 3.25rem + .5rem + env(safe-area-inset-bottom, 0px));
+        max-height: min(41rem, calc(100dvh - 7rem));
+    }
+}
+
 /* — Sin JavaScript: contenido siempre visible — */
 .no-js .reveal {
     opacity: 1;
     transform: none;
+}
+
+/* — Sin JavaScript: el widget no puede abrirse, se oculta del todo — */
+.no-js .chat-fab,
+.no-js .chat-w {
+    display: none;
 }
 
 .no-js .bar {
@@ -3176,6 +3625,12 @@ footer {
     }
 
     .caret {
+        display: none;
+    }
+
+    /* Sin JS el widget no puede abrirse */
+    .chat-fab,
+    .chat-w {
         display: none;
     }
 }
@@ -3213,6 +3668,21 @@ footer {
     .btn-primary.loading::after {
         animation-duration: 1.5s;
     }
+
+    /*Widget de chat: sin latidos ni rebotes, solo fundidos cortos*/
+    .chat-fab-dot {
+        animation: none;
+    }
+
+    .chat-fab,
+    .chat-w,
+    .chat-fab-ico svg {
+        transition-duration: .2s;
+    }
+
+    .chat-msg, .chat-ok.show {
+        animation: chat-msg-in .2s ease both;
+    }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -3241,6 +3711,8 @@ footer {
     #net,
     .ticker,
     .to-top,
+    .chat-fab,
+    .chat-w,
     .toast-zone,
     .skip-link,
     .console-wrap::before {

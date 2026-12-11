@@ -1022,6 +1022,204 @@
     })();
 
     /* ════════════════════════════════════════════════════════════════════
+       15 · WIDGET DE CHAT FLOTANTE
+       · Burbuja fija abajo a la derecha que despliega un panel con el
+         MISMO formulario de Contacto (ids con prefijo ch-).
+       · Reutiliza REGLAS / setEstadoCampo / toast / cargarEmailJS y el
+         estado en vivo consultorDisponible() para la cabecera.
+       · Apertura con foco gestionado; cierre con ×, Escape, clic fuera
+         o pulsando de nuevo la burbuja. Panel no modal: inert/aria-hidden
+         cuando está cerrado para sacarlo del orden de tabulación.
+       ════════════════════════════════════════════════════════════════════ */
+    const chatFab = $('#chatFab');
+    const chatPanel = $('#chatWidget');
+
+    if (chatFab && chatPanel) {
+        const chatClose = $('#chatClose');
+        const chatBody = $('#chatBody');
+        const chatForm = $('#chatForm');
+        const chatOk = $('#chatOk');
+        const chatStatusEl = $('.chat-w-status');
+        const chatStatusTxt = $('#chatStatusTxt');
+        const chatAbierto = () => document.documentElement.classList.contains('chat-open');
+        const chatPunto = $('.chat-fab-dot');
+
+        /* Estado en vivo de la cabecera (misma regla que el hero: hora de
+           Lima, lunes a viernes 9–18, feriados aparte). */
+        function pintarChatStatus() {
+            if (!chatStatusEl) return;
+            const disp = consultorDisponible();
+            chatStatusEl.classList.toggle('off', !disp);
+            chatPunto.classList.toggle('off', !disp);
+            if (chatStatusTxt) chatStatusTxt.textContent = disp ? 'En línea · responde hoy' : 'Respondo en menos de 24 h';
+            if (chatPunto) chatPunto.style.backgroundColor = disp ? 'var(--turq)' : 'var(--faint)';
+        }
+        pintarChatStatus();
+        setInterval(pintarChatStatus, 60000);
+
+        function abrirChat() {
+            if (chatAbierto()) return;
+            document.documentElement.classList.add('chat-open');
+            chatFab.classList.add('seen');              /* el punto deja de latir */
+            chatFab.setAttribute('aria-expanded', 'true');
+            chatFab.setAttribute('aria-label', 'Cerrar chat');
+            chatPanel.removeAttribute('inert');
+            chatPanel.setAttribute('aria-hidden', 'false');
+            /* Foco suave: al botón de cerrar (ancla del dialog) sin disparar
+               el teclado móvil; Tab entra directo al primer campo. */
+            const destino = chatClose || chatFab;
+            setTimeout(() => destino && destino.focus({ preventScroll: true }), liteMotion ? 60 : 230);
+        }
+
+        function cerrarChat(devolverFoco = true) {
+            if (!chatAbierto()) return;
+            document.documentElement.classList.remove('chat-open');
+            chatFab.classList.remove('seen');
+            chatFab.setAttribute('aria-expanded', 'false');
+            chatFab.setAttribute('aria-label', 'Abrir chat');
+            /* inert tras la animación de cierre para no cortarla a medias */
+            setTimeout(() => {
+                if (!chatAbierto()) {
+                    chatPanel.setAttribute('inert', '');
+                    chatPanel.setAttribute('aria-hidden', 'true');
+                }
+            }, liteMotion ? 200 : 380);
+            if (devolverFoco) chatFab.focus();
+        }
+
+        /* Apertura/cierre con la propia burbuja */
+        chatFab.addEventListener('click', () => chatAbierto() ? cerrarChat(false) : abrirChat());
+
+        if (chatClose) chatClose.addEventListener('click', () => cerrarChat());
+
+        /* Escape cierra el chat (independiente del menú, que tiene su handler) */
+        addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && chatAbierto()) cerrarChat();
+        });
+
+        /* Clic fuera del panel (y fuera de la burbuja) también cierra */
+        document.addEventListener('click', (e) => {
+            if (!chatAbierto()) return;
+            if (chatPanel.contains(e.target) || chatFab.contains(e.target)) return;
+            cerrarChat(false);
+        });
+
+        /* Si se abre el menú móvil, el chat se recoge (el CSS ya lo oculta
+           bajo .menu-open; así además se evita que reaparezca abierto). */
+        const chatBurger = $('#navBurger');
+        if (chatBurger) chatBurger.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('menu-open')) cerrarChat(false);
+        });
+
+        /* — Formulario del chat: mismas REGLAS y envío EmailJS que el
+             formulario grande, replicadas para los ids ch-. — */
+        if (chatForm) {
+            /* Precarga silenciosa del SDK con el primer foco */
+            chatForm.addEventListener('focusin', () => {
+                const link = document.createElement('link');
+                link.rel = 'preconnect';
+                link.href = 'https://cdn.jsdelivr.net';
+                document.head.appendChild(link);
+                cargarEmailJS().catch(() => { });
+            }, { once: true });
+
+            const tocados = {};
+            const CAMPOS_CHAT = {
+                'ch-nombre': 'nombre',
+                'ch-email': 'email',
+                'ch-asunto': 'asunto',
+                'ch-mensaje': 'mensaje'
+            };
+
+            Object.keys(CAMPOS_CHAT).forEach(id => {
+                const el = $('#' + id);
+                if (!el) return;
+                el.addEventListener('input', () => {
+                    if (!tocados[id]) return;
+                    const msg = REGLAS[CAMPOS_CHAT[id]](el.value.trim());
+                    setEstadoCampo(el, msg ? 'invalid' : 'valid', msg);
+                });
+                el.addEventListener('blur', () => {
+                    tocados[id] = true;
+                    const v = el.value.trim();
+                    if (!v) { setEstadoCampo(el, 'neutral'); return; }
+                    const msg = REGLAS[CAMPOS_CHAT[id]](v);
+                    setEstadoCampo(el, msg ? 'invalid' : 'valid', msg);
+                });
+            });
+
+            const chatPoliticas = $('#ch-politicas');
+            if (chatPoliticas) {
+                chatPoliticas.addEventListener('change', () => {
+                    if (chatPoliticas.checked) setEstadoCampo(chatPoliticas, 'valid');
+                });
+            }
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nombre = $('#ch-nombre').value.trim();
+                const email = $('#ch-email').value.trim();
+                const asunto = $('#ch-asunto').value.trim();
+                const mensaje = $('#ch-mensaje').value.trim();
+                const okPoliticas = chatPoliticas ? chatPoliticas.checked : false;
+
+                const fallos = [
+                    [REGLAS.nombre(nombre), $('#ch-nombre')],
+                    [REGLAS.email(email), $('#ch-email')],
+                    [REGLAS.asunto(asunto), $('#ch-asunto')],
+                    [REGLAS.mensaje(mensaje), $('#ch-mensaje')],
+                    [!okPoliticas ? 'Debes aceptar las políticas de privacidad.' : null, chatPoliticas]
+                ];
+
+                const primerError = fallos.find(([msg]) => msg);
+                if (primerError) {
+                    fallos.forEach(([msg, el]) => setEstadoCampo(el, msg ? 'invalid' : 'valid', msg));
+                    /* El campo con error queda a la vista dentro del panel */
+                    const field = primerError[1] && primerError[1].closest('.field');
+                    if (field) field.scrollIntoView({ behavior: liteMotion ? 'auto' : 'smooth', block: 'nearest' });
+                    if (primerError[1]) primerError[1].focus({ preventScroll: true });
+                    toast('error', 'Revisa el formulario', primerError[0]);
+                    return;
+                }
+
+                const btn = $('#chatSubmit');
+                const textoOriginal = btn.textContent;
+                btn.disabled = true;
+                btn.classList.add('loading');
+                btn.textContent = 'Enviando…';
+
+                cargarEmailJS()
+                    .then(() => window.emailjs.send('service_f8d2f3f', 'template_g45tgz8', { nombre, email, asunto, mensaje }))
+                    .then(() => {
+                        toast('success', 'Mensaje enviado', 'Gracias por escribir. Te contactaré muy pronto.');
+                        if (chatOk) {
+                            chatOk.classList.add('show');
+                            chatOk.scrollIntoView({ behavior: liteMotion ? 'auto' : 'smooth', block: 'nearest' });
+                        }
+                        chatForm.reset();
+                        Object.keys(tocados).forEach(k => tocados[k] = false);
+                        $$('.field', chatForm).forEach(f => {
+                            f.classList.remove('invalid', 'valid');
+                            const err = f.querySelector('.field-error');
+                            if (err) err.textContent = '';
+                            const input = f.querySelector('input, textarea');
+                            if (input) input.removeAttribute('aria-invalid');
+                        });
+                    })
+                    .catch(() => {
+                        toast('error', 'No se pudo enviar', 'Ocurrió un error. Inténtalo de nuevo o escríbeme por email.');
+                    })
+                    .finally(() => {
+                        btn.disabled = false;
+                        btn.classList.remove('loading');
+                        btn.textContent = textoOriginal;
+                    });
+            });
+        }
+    }    
+
+    /* ════════════════════════════════════════════════════════════════════
        15 · VARIOS: año del footer y protección del logo
        ════════════════════════════════════════════════════════════════════ */
     const yearEl = $('#year');
