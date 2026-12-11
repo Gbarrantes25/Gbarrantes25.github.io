@@ -3379,7 +3379,7 @@ html.menu-open .chat-w {
     width: 42px;
     height: 42px;
     flex-shrink: 0;
-    border: 0.5px solid var(--stroke-2);
+    border: 0.25px solid var(--stroke-2);
     border-radius: var(--r-full);
 }
 
@@ -3540,7 +3540,7 @@ html.menu-open .chat-w {
 .chat-w-form .field input,
 .chat-w-form .field textarea {
     padding: .68rem .85rem;
-    font-size: .88rem;
+    font-size: .80rem;
     background: rgba(0, 0, 0, .35);
 }
 
