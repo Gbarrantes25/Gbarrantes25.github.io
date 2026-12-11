@@ -2409,6 +2409,16 @@ section {
     font-size: .58rem;
 }
 
+.project-stack span:first-of-type {
+    color: rgb(82, 215, 220);
+}
+
+.project-stack span:hover:first-of-type {
+    color: var(--turq);
+    background: rgb(4, 77, 79,.4);
+    box-shadow: 0 4px 10px rgba(17, 192, 211, 0.2);
+}
+
 .project-stack span {
     font-family: var(--font-mono);
     letter-spacing: .07em;
@@ -2419,6 +2429,7 @@ section {
     border-radius: var(--r-full);
     white-space: nowrap;
 }
+
 
 .project-stack span:hover {
     color: var(--text);
