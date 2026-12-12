@@ -128,7 +128,7 @@
         if (!pill || !txt) return;
         if (consultorDisponible()) {
             pill.classList.remove('off');
-            txt.textContent = 'Consultor disponible';
+            txt.textContent = 'Disponible';
         } else {
             pill.classList.add('off');
             txt.textContent = 'Fuera de horario · respondo pronto';
