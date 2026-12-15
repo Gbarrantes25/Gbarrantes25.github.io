@@ -306,7 +306,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">01 · Sobre mí</p>
-                    <h2 class="sec-title" id="sobre-title">Un consultor que habla de <span class="grad-text">negocio</span>, no solo de código</h2>
+                    <h2 class="sec-title" id="sobre-title">Un consultor que habla de negocio, no solo de código</h2>
                     <p class="sec-sub">La herramienta es el medio. Lo que importa es la decisión que tu equipo puede tomar con ella.</p>
                 </div>
 
@@ -450,7 +450,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">02 · Stack</p>
-                    <h2 class="sec-title" id="stack-title"><span class="grad-text">Herramientas</span> que uso todos los días</h2>
+                    <h2 class="sec-title" id="stack-title">Herramientas que uso todos los días</h2>
                     <p class="sec-sub">Cubro todo el recorrido del dato, desde la extracción y limpieza hasta el tablero final, con las herramientas que tu equipo ya conoce.</p>
                 </div>
 
@@ -501,7 +501,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">03 · Servicios</p>
-                    <h2 class="sec-title" id="servicios-title"><span class="grad-text">Modalidades</span> de consultoría</h2>
+                    <h2 class="sec-title" id="servicios-title">Modalidades de consultoría</h2>
                     <p class="sec-sub">Soporte para proyectos en marcha o dashboards construidos desde cero. Precios
                         bajo cotización según alcance.</p>
                 </div>
@@ -662,7 +662,7 @@
                                 <button class="plan-acc-btn" type="button" aria-expanded="false"
                                     aria-controls="det-dash-express" id="acc-dash-express">
                                     <span class="plan-acc-line">
-                                        <span class="plan-acc-name">Dashboard Express</span>
+                                        <span class="plan-acc-name">Express</span>
                                         <span class="plan-sub">Proyecto estándar desde 0</span>
                                     </span>
                                     <span class="plan-acc-meta">
@@ -727,7 +727,7 @@
                                 <button class="plan-acc-btn" type="button" aria-expanded="false"
                                     aria-controls="det-dash-custom" id="acc-dash-custom">
                                     <span class="plan-acc-line">
-                                        <span class="plan-acc-name">Dashboard Custom</span>
+                                        <span class="plan-acc-name">Custom</span>
                                         <span class="plan-sub">Proyecto personalizado desde 0</span>
                                     </span>
                                     <span class="plan-acc-meta">
@@ -797,7 +797,7 @@
                                 <button class="plan-acc-btn" type="button" aria-expanded="false"
                                     aria-controls="det-dash-enterprise" id="acc-dash-enterprise">
                                     <span class="plan-acc-line">
-                                        <span class="plan-acc-name">Dashboard Enterprise</span>
+                                        <span class="plan-acc-name">Enterprise</span>
                                         <span class="plan-sub">Proyecto corporativo desde 0</span>
                                     </span>
                                     <span class="plan-acc-meta">
@@ -886,7 +886,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">04 · Proceso</p>
-                    <h2 class="sec-title" id="proceso-title"><span class="grad-text">Cómo trabajo</span>, paso a paso</h2>
+                    <h2 class="sec-title" id="proceso-title">Cómo trabajo, paso a paso</h2>
                     <p class="sec-sub">4 etapas con entregables claros, para que siempre sepas en qué punto está tu proyecto.</p>
                 </div>
 
@@ -950,7 +950,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">05 · Portafolio</p>
-                    <h2 class="sec-title" id="portafolio-title">Lo que puedo <span class="grad-text">construir</span> con tus datos</h2>
+                    <h2 class="sec-title" id="portafolio-title">Lo que puedo construir con tus datos</h2>
                     <p class="sec-sub">Ejemplos con demo y código abierto. Filtra por nivel.</p>
                 </div>
 
@@ -1258,8 +1258,7 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <p class="sec-kicker">06 · Contacto</p>
-                    <h2 class="sec-title" id="contacto-title">¿Qué <span
-                            class="grad-text">decisión</span> quieres tomar con tus datos?</h2>
+                    <h2 class="sec-title" id="contacto-title">¿Qué decisión quieres tomar con tus datos?</h2>
                     <p class="sec-sub">Cuéntame qué reporte te quita más tiempo o qué decisión necesitas respaldar con datos. <wbr>Te respondo con una propuesta clara en menos de 24 horas hábiles.</p>
                 </div>
 
@@ -1370,6 +1369,12 @@
                             <label for="politicas">Acepto las <a href="privacidad.html" target="_blank"
                                     rel="noopener noreferrer">Políticas de Privacidad</a></label>
                             <p class="field-error" id="err-politicas" aria-live="polite"></p>
+                        </div>
+
+                        <!-- Campo trampa: no tocar -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="hp-web">No rellenar este campo</label>
+                            <input id="hp-web" name="hp_trap" type="text" tabindex="-1" autocomplete="off" />
                         </div>
 
                         <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Enviar mensaje</button>
@@ -1543,6 +1548,12 @@
                     <label for="ch-politicas">Acepto las <a href="privacidad.html" target="_blank"
                             rel="noopener noreferrer">Políticas de Privacidad</a></label>
                     <p class="field-error" id="err-ch-politicas" aria-live="polite"></p>
+                </div>
+
+                <!-- Campo trampa: no tocar -->
+                <div class="hp-field-chat" aria-hidden="true">
+                    <label for="hp-web-chat">No rellenar este campo</label>
+                    <input id="hp-web-chat" name="hp_trap" type="text" tabindex="-1" autocomplete="off" />
                 </div>
 
                 <button class="btn btn-primary btn-block" type="submit" id="chatSubmit">Enviar

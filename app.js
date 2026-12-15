@@ -771,7 +771,7 @@
                 ul.hidden = ul.dataset.mod !== mod;
             });
         });
-        // 1. Establecer "avanzado" como opción seleccionada por defecto
+        // 1. Establecer "powerbi" como opción seleccionada por defecto
         modSelect.value = 'powerbi';
         
         // 2. Disparar el evento 'change' para aplicar el filtro inmediatamente
@@ -952,6 +952,13 @@
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            // Honeypot: si un bot lo llenó, fingimos éxito y no enviamos nada
+            if (form.elements.hp_trap && form.elements.hp_trap.value) {
+                toast('success', 'Mensaje enviado', 'Gracias por escribir. Te contactaré muy pronto.');
+                form.reset();
+                return;
+            }
 
             const nombre = $('#nombre').value.trim();
             const email = $('#email').value.trim();
@@ -1177,6 +1184,11 @@
             chatForm.addEventListener('submit', (e) => {
                 e.preventDefault();
 
+                if (chatForm.elements.hp_trap && chatForm.elements.hp_trap.value) {
+                    chatForm.reset();
+                    return;
+                }
+                
                 const nombre = $('#ch-nombre').value.trim();
                 const email = $('#ch-email').value.trim();
                 const asunto = $('#ch-asunto').value.trim();

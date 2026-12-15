@@ -818,6 +818,7 @@ h4 {
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.015em;
+    text-wrap: balance;
 }
 
 .hero h1 .line-2 {
@@ -1264,6 +1265,7 @@ section {
     margin-top: .9rem;
     font-size: var(--fs-h2);
     max-width: 22ch;
+    text-wrap: balance;
 }
 
 .sec-sub {
@@ -1914,7 +1916,7 @@ section {
 
 .plans-group-title h3 {
     display: inline-flex;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 600;
     color: var(--turq);
 }
@@ -2009,7 +2011,7 @@ section {
     font-family: var(--font-mono);
     font-size: .64rem;
     letter-spacing: .18em;
-    color: var(--faint);
+    color: var(--turq);
 }
 
 .plan-acc-btn .plan-price {
@@ -2167,7 +2169,7 @@ section {
 }
 
 .partner-banner h4 {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     color: var(--turq);
 }
 
@@ -2465,7 +2467,7 @@ section {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: .32rem;
-    font-size: .58rem;
+    font-size: .6rem;
 }
 
 .portfolio-stack span:first-of-type {
@@ -2861,6 +2863,15 @@ section {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
+}
+
+/*Campo trampa botija*/
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 @media (min-width: 560px) {
@@ -3631,6 +3642,15 @@ html.menu-open .chat-w {
 .chat-w-form .btn {
     padding: .8rem 1.4rem;
     font-size: .88rem;
+}
+
+/*Campo trampa botija*/
+.hp-field-chat {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* — Escritorio: con el chat abierto, los toasts saltan a su izquierda — */
