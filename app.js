@@ -350,11 +350,11 @@
     /* ════════════════════════════════════════════════════════════════════
        05 · AUTO-COUNTS: totales leídos del propio HTML
        El HTML conserva valores estáticos como respaldo sin-JS; con JS se
-       recalculan desde las tarjetas de #proyectos. Añadir una project-card
+       recalculan desde las tarjetas de #proyectos. Añadir una portfolio-card
        nueva actualiza automáticamente todos los contadores.
        ════════════════════════════════════════════════════════════════════ */
     function initAutoCounts() {
-        const cards = $$('.project-card');
+        const cards = $$('.portfolio-card');
         if (!cards.length) return;
 
         const TECH_LABEL = {
@@ -365,10 +365,10 @@
         };
 
         /* Total por tecnología PRINCIPAL de cada proyecto (primer span de
-           .project-stack), igual que "GROUP BY herramienta" en la consola. */
+           .portfolio-stack), igual que "GROUP BY herramienta" en la consola. */
         const techCount = {};
         cards.forEach(card => {
-            const primary = $('.project-stack span', card);
+            const primary = $('.portfolio-stack span', card);
             if (!primary) return;
             const t = primary.textContent.trim().toUpperCase();
             techCount[t] = (techCount[t] || 0) + 1;
@@ -766,21 +766,35 @@
     if (modSelect) {
         modSelect.addEventListener('change', () => {
             const mod = modSelect.value;
-            if (dashLabel) dashLabel.textContent = 'Herramienta: ' + MOD_LABEL[mod];
-            $$('.plan-card ul[data-mod]').forEach(ul => {
+            if (dashLabel) dashLabel.textContent = '' + MOD_LABEL[mod];
+            $$('.plan-acc ul[data-mod]').forEach(ul => {
                 ul.hidden = ul.dataset.mod !== mod;
             });
         });
+        // 1. Establecer "avanzado" como opción seleccionada por defecto
+        modSelect.value = 'powerbi';
+        
+        // 2. Disparar el evento 'change' para aplicar el filtro inmediatamente
+        modSelect.dispatchEvent(new Event('change'));
     }
 
-    /* Acordeones de planes: aria-expanded + cambio de texto del botón */
-    $$('.plan-toggle').forEach(toggle => {
-        toggle.addEventListener('click', () => {
-            const card = toggle.closest('.plan-card');
-            const open = card.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(open));
-            const label = toggle.firstChild;
-            label.textContent = open ? 'Ocultar detalles ' : 'Ver detalles ';
+    /* Acordeones de servicios: APERTURA EXCLUSIVA. Al abrir un servicio
+       se colapsa cualquier otro acordeón abierto; solo puede verse el
+       detalle de un servicio a la vez. */
+    const acordeones = $$('.plan-acc-btn');
+
+    function cerrarAcordeon(btn) {
+        btn.closest('.plan-acc').classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+
+    acordeones.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const acc = btn.closest('.plan-acc');
+            const abrir = !acc.classList.contains('open');
+            if (abrir) acordeones.forEach(otro => { if (otro !== btn) cerrarAcordeon(otro); });
+            acc.classList.toggle('open', abrir);
+            btn.setAttribute('aria-expanded', String(abrir));
         });
     });
 
@@ -789,7 +803,7 @@
        Con fundido de salida, región aria-live que anuncia cuántos proyectos
        quedan visibles y re-medición del selector.
        ════════════════════════════════════════════════════════════════════ */
-    const cards = $$('.project-card');
+    const cards = $$('.portfolio-card');
     const filterSel = $('#filterSelect');
     const filterStatus = $('#filterStatus');
 
@@ -813,6 +827,11 @@
                     (visibles === 1 ? ' proyecto' : ' proyectos') + ' del filtro seleccionado.';
             }
         });
+        // 1. Establecer "avanzado" como opción seleccionada por defecto
+        filterSel.value = 'avanzado';
+        
+        // 2. Disparar el evento 'change' para aplicar el filtro inmediatamente
+        filterSel.dispatchEvent(new Event('change'));
     }
 
     /* ════════════════════════════════════════════════════════════════════

@@ -158,7 +158,7 @@
                     <li><a href="#stack">Stack</a></li>
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#proceso">Proceso</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#portafolio">Portafolio</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                     <li>
                         <a class="nav-cta nav-cta-menu" href="#contacto">
@@ -202,9 +202,9 @@
                         <a class="btn btn-primary" href="#contacto">Iniciar un proyecto
                             <svg width="16" height="16" aria-hidden="true"><use href="#ico-arrow" /></svg>
                         </a>
-                        <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+                        <a class="btn btn-ghost" href="#portafolio">Ver portafolio</a>
                     </div>
-
+                    <!--
                     <div class="hero-trust">
                         <span>Stack diario</span>
                         <span class="tools" aria-label="Herramientas principales: Power BI, Excel, SQL y Python">
@@ -218,6 +218,7 @@
                                     height="25" decoding="async" /></span>
                         </span>
                     </div>
+                    -->
                 </div>
 
                 <!-- Consola: consulta en vivo sobre el portafolio -->
@@ -392,7 +393,7 @@
                     </div>
                     <div class="bento-card b-kpi reveal" style="--d:.18s">
                         <b class="counter" data-count="100" data-suffix="%">100%</b>
-                        <span>Dedicación</span>
+                        <span>Proyectos puntuales</span>
                     </div>
 
                     <div class="bento-card b-sectors reveal">
@@ -507,7 +508,7 @@
 
                 <!-- Selector de modalidad (cambia los alcances de los planes dashboard) -->
                 <div class="select-shell reveal">
-                    <span class="sel-label" id="modLabel">Modalidad</span>
+                    <span class="sel-label" id="modLabel">Herramienta</span>
                     <div class="sel-field">
                         <select class="segmented" id="modSelect" aria-label="Modalidad de consultoría">
                             <option value="excel" selected>Excel</option>
@@ -526,38 +527,51 @@
                         <span>Para un proyecto en marcha</span>
                     </div>
                     <div class="plans-grid">
-                        <article class="plan-card reveal">
-                            <span class="plan-num">PLAN/01</span>
-                            <h4>Hora</h4>
-                            <p class="plan-sub">Consultoría puntual</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button" aria-expanded="false" aria-controls="det-plan-1">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <div class="plan-details" id="det-plan-1">
+                        <article class="plan-acc reveal">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-plan-1" id="acc-plan-1">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Hora</span>
+                                        <span class="plan-sub">Consultoría puntual</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">PLAN/01</span>
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-plan-1" role="region"
+                                aria-labelledby="acc-plan-1">
                                 <div>
                                     <ul>
                                         <li>Soporte técnico inmediato</li>
                                         <li>Diagnóstico y resolución de problemas</li>
                                         <li>Asesoría personalizada</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal" style="--d:.06s">
-                            <span class="plan-num">PLAN/02</span>
-                            <h4>Pack Express</h4>
-                            <p class="plan-sub">10 horas de soporte</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-plan-2">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <div class="plan-details" id="det-plan-2">
+                        <article class="plan-acc reveal" style="--d:.06s">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-plan-2" id="acc-plan-2">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Pack Express</span>
+                                        <span class="plan-sub">10 horas de soporte</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">PLAN/02</span>
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-plan-2" role="region"
+                                aria-labelledby="acc-plan-2">
                                 <div>
                                     <ul>
                                         <li>10 horas de consultoría</li>
@@ -566,22 +580,29 @@
                                         <li>Diagnóstico y resolución de problemas</li>
                                         <li>Asesoría personalizada</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal" style="--d:.12s">
-                            <span class="plan-num">PLAN/03</span>
-                            <h4>Pack Pro</h4>
-                            <p class="plan-sub">20 horas de soporte</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-plan-3">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <div class="plan-details" id="det-plan-3">
+                        <article class="plan-acc reveal" style="--d:.12s">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-plan-3" id="acc-plan-3">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Pack Pro</span>
+                                        <span class="plan-sub">20 horas de soporte</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">PLAN/03</span>
+                                        
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-plan-3" role="region"
+                                aria-labelledby="acc-plan-3">
                                 <div>
                                     <ul>
                                         <li>20 horas de consultoría</li>
@@ -591,22 +612,29 @@
                                         <li>Diagnóstico y resolución de problemas</li>
                                         <li>Asesoría personalizada</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal" style="--d:.18s">
-                            <span class="plan-num">PLAN/04</span>
-                            <h4>Pack Premium</h4>
-                            <p class="plan-sub">30 horas de soporte</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-plan-4">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <div class="plan-details" id="det-plan-4">
+                        <article class="plan-acc reveal" style="--d:.18s">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-plan-4" id="acc-plan-4">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Pack Premium</span>
+                                        <span class="plan-sub">30 horas de soporte</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">PLAN/04</span>
+                                        
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-plan-4" role="region"
+                                aria-labelledby="acc-plan-4">
                                 <div>
                                     <ul>
                                         <li>30 horas de consultoría</li>
@@ -616,9 +644,9 @@
                                         <li>Diagnóstico y resolución de problemas</li>
                                         <li>Asesoría personalizada</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
                     </div>
                 </div>
@@ -626,15 +654,27 @@
                 <div class="plans-group">
                     <div class="plans-group-title reveal">
                         <h3>Dashboards desde cero</h3>
-                        <span id="dashModLabel">Herramienta: Excel</span>
+                        <span id="dashModLabel">- Excel</span>
                     </div>
                     <div class="plans-grid dash">
-                        <article class="plan-card reveal">
-                            <span class="plan-num">DASH/EXPRESS</span>
-                            <h4>Dashboard Express</h4>
-                            <p class="plan-sub">Proyecto estándar desde 0</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details" id="det-dash-express">
+                        <article class="plan-acc reveal">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-dash-express" id="acc-dash-express">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Dashboard Express</span>
+                                        <span class="plan-sub">Proyecto estándar desde 0</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">DASH/01</span>
+                                        
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-dash-express" role="region"
+                                aria-labelledby="acc-dash-express">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 10 horas de proyecto</li>
@@ -677,22 +717,29 @@
                                         <li>1 sesión de ajuste</li>
                                         <li>Grabación del proyecto</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-dash-express">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal" style="--d:.06s">
-                            <span class="plan-num">DASH/CUSTOM</span>
-                            <h4>Dashboard Custom</h4>
-                            <p class="plan-sub">Proyecto personalizado desde 0</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details" id="det-dash-custom">
+                        <article class="plan-acc reveal" style="--d:.06s">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-dash-custom" id="acc-dash-custom">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Dashboard Custom</span>
+                                        <span class="plan-sub">Proyecto personalizado desde 0</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">DASH/02</span>
+                                        
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-dash-custom" role="region"
+                                aria-labelledby="acc-dash-custom">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 20 horas de proyecto</li>
@@ -740,22 +787,29 @@
                                         <li>1 sesión de ajuste</li>
                                         <li>Grabación del proyecto</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-dash-custom">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
 
-                        <article class="plan-card reveal" style="--d:.12s">
-                            <span class="plan-num">DASH/ENTERPRISE</span>
-                            <h4>Dashboard Enterprise</h4>
-                            <p class="plan-sub">Proyecto corporativo desde 0</p>
-                            <p class="plan-price">precio: consultar</p>
-                            <div class="plan-details" id="det-dash-enterprise">
+                        <article class="plan-acc reveal" style="--d:.12s">
+                            <h4 class="plan-acc-heading">
+                                <button class="plan-acc-btn" type="button" aria-expanded="false"
+                                    aria-controls="det-dash-enterprise" id="acc-dash-enterprise">
+                                    <span class="plan-acc-line">
+                                        <span class="plan-acc-name">Dashboard Enterprise</span>
+                                        <span class="plan-sub">Proyecto corporativo desde 0</span>
+                                    </span>
+                                    <span class="plan-acc-meta">
+                                        <span class="plan-num">DASH/03</span>
+                                       
+                                    </span>
+                                    <svg class="plan-acc-chevron" width="15" height="15" aria-hidden="true"><use
+                                            href="#ico-chevron" /></svg>
+                                </button>
+                            </h4>
+                            <div class="plan-details" id="det-dash-enterprise" role="region"
+                                aria-labelledby="acc-dash-enterprise">
                                 <div>
                                     <ul data-mod="excel">
                                         <li>Hasta 40 horas de proyecto</li>
@@ -806,14 +860,9 @@
                                         <li>1 sesión de ajuste</li>
                                         <li>Grabación del proyecto</li>
                                     </ul>
+                                    <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                                 </div>
                             </div>
-                            <button class="plan-toggle" type="button" aria-expanded="false"
-                                aria-controls="det-dash-enterprise">
-                                Ver detalles
-                                <svg width="16" height="16" aria-hidden="true"><use href="#ico-chevron" /></svg>
-                            </button>
-                            <a class="btn btn-ghost plan-cta" href="#contacto">Contactar</a>
                         </article>
                     </div>
                 </div>
@@ -897,13 +946,12 @@
         </section>
 
         <!-- ═══════════════════════════ 05 · PROYECTOS ══════════════════════ -->
-        <section id="proyectos" aria-labelledby="proyectos-title">
+        <section id="portafolio" aria-labelledby="portafolio-title">
             <div class="container">
                 <div class="sec-head reveal">
-                    <p class="sec-kicker">05 · Proyectos</p>
-                    <h2 class="sec-title" id="proyectos-title"><span class="grad-text">Soluciones</span> que muestran el verdadero potencial de tus datos</h2>
-                    <p class="sec-sub">Cada proyecto nace de una necesidad concreta de negocio. Filtra por nivel de
-                        complejidad.</p>
+                    <p class="sec-kicker">05 · Portafolio</p>
+                    <h2 class="sec-title" id="portafolio-title">Lo que puedo <span class="grad-text">construir</span> con tus datos</h2>
+                    <p class="sec-sub">Ejemplos con demo y código abierto. Filtra por nivel.</p>
                 </div>
 
                 <!-- Filtro por dificultad (el total de cada nivel lo calcula app.js) -->
@@ -924,21 +972,21 @@
                 <!-- Región viva: anuncia a lectores de pantalla cuántos proyectos se muestran -->
                 <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
 
-                <div class="projects-grid" id="projectsGrid">
+                <div class="portfolio-grid" id="portfolioGrid">
 
-                    <article class="project-card reveal" data-difficulty="basico">
-                        <div class="project-media"><img src="./Assets/Img/Simple Sales.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="basico">
+                        <div class="portfolio-media"><img src="./Assets/Img/Simple Sales.PNG"
                                 alt="Dashboard Simple Sales en Power BI" width="600" height="347" loading="lazy"
                                 decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge basico">Básico</span>
-                                <span class="project-stack"><span>POWER BI</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span></span>
                             </div>
                             <h3>Ventas</h3>
                             <p>Dashboard de ventas simplificado para analizar unidades y productos vendidos por
                                 representante de ventas de manera clara y directa.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Simple-Sales-Dashboard-PowerBI/tree/main">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -948,19 +996,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="intermedio">
-                        <div class="project-media"><img src="./Assets/Img/Employee.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="intermedio">
+                        <div class="portfolio-media"><img src="./Assets/Img/Employee.PNG"
                                 alt="Dashboard de gestión de empleados en Power BI" width="600" height="335"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
-                                <span class="project-stack"><span>POWER BI</span><span>DAX</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span><span>DAX</span></span>
                             </div>
                             <h3>Empleados</h3>
                             <p>Gestión de empleados en Power BI: información clave del personal centralizada e
                                 interactiva.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Employee-Dashboard-PowerBI/blob/main/">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -970,19 +1018,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="intermedio">
-                        <div class="project-media"><img src="./Assets/Img/Revenue Management.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="intermedio">
+                        <div class="portfolio-media"><img src="./Assets/Img/Revenue Management.PNG"
                                 alt="Dashboard de revenue management hotelero en Power BI" width="600" height="330"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
-                                <span class="project-stack"><span>POWER BI</span><span>PARÁMETROS</span><span>DAX</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span><span>PARÁMETROS</span><span>DAX</span></span>
                             </div>
                             <h3>Gestión de Ingresos Hoteleros</h3>
                             <p>Análisis y optimización del rendimiento de ingresos de una cadena hotelera
                                 multinacional con parámetros dinámicos.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RevenueManagement-Dashboard-PowerBI">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -991,19 +1039,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="intermedio">
-                        <div class="project-media"><img src="./Assets/Img/Shipping Market Analysis.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="intermedio">
+                        <div class="portfolio-media"><img src="./Assets/Img/Shipping Market Analysis.PNG"
                                 alt="Dashboard del mercado naviero en Data Studio" width="600" height="391"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
-                                <span class="project-stack"><span>DATA STUDIO</span><span>BIGQUERY</span></span>
+                                <span class="portfolio-stack"><span>DATA STUDIO</span><span>BIGQUERY</span></span>
                             </div>
                             <h3>Análisis de Mercado Marítimo</h3>
                             <p>Flujo de importaciones y exportaciones del mercado peruano mediante datos de comercio
                                 marítimo.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Shipping-Market-Analysis-Dashboard-LookerStudio">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1013,19 +1061,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="intermedio">
-                        <div class="project-media"><img src="./Assets/Img/AcademicPerformance.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="intermedio">
+                        <div class="portfolio-media"><img src="./Assets/Img/AcademicPerformance.PNG"
                                 alt="Dashboard de rendimiento académico en Python y Streamlit" width="600"
                                 height="310" loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
-                                <span class="project-stack"><span>PYTHON</span><span>STREAMLIT</span><span>PANDAS</span><span>SEABORN</span></span>
+                                <span class="portfolio-stack"><span>PYTHON</span><span>STREAMLIT</span><span>PANDAS</span><span>SEABORN</span></span>
                             </div>
                             <h3>Rendimiento Académico</h3>
                             <p>Exploración interactiva del desempeño de alumnos por curso, aula y periodo sobre un
                                 modelo de datos dimensional completo.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/AcademicPerformance-python-streamlit">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1034,19 +1082,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="intermedio">
-                        <div class="project-media"><img src="./Assets/Img/RealStateDubaiPNG.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="intermedio">
+                        <div class="portfolio-media"><img src="./Assets/Img/RealStateDubaiPNG.PNG"
                                 alt="Análisis del mercado inmobiliario de Dubái en Python y Marimo" width="600"
                                 height="311" loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge intermedio">Intermedio</span>
-                                <span class="project-stack"><span>PYTHON</span><span>MARIMO</span><span>PLOTLY</span><span>PANDAS</span></span>
+                                <span class="portfolio-stack"><span>PYTHON</span><span>MARIMO</span><span>PLOTLY</span><span>PANDAS</span></span>
                             </div>
                             <h3>Bienes Raíces — Dubái</h3>
                             <p>Evolución de precios, valor de ventas y volumen de transacciones del mercado
                                 inmobiliario de Dubái en un notebook interactivo.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RealStateDubai-Dashboard">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1055,19 +1103,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/SupermarketSales.png"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/SupermarketSales.png"
                                 alt="Dashboard de ventas de supermercado en Power BI" width="600" height="336"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>POWER BI</span><span>SQL</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span><span>SQL</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
                             </div>
                             <h3>Ventas de Supermercado</h3>
                             <p>Rendimiento comercial de múltiples sucursales en tiempo real, conectado a una base de
                                 datos remota en Supabase (PostgreSQL).</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Supermarket-Sales-Dashboard-PowerBI">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1076,19 +1124,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/Chief Financial Officer.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/Chief Financial Officer.PNG"
                                 alt="Dashboard ejecutivo para CFO en Power BI" width="600" height="337"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>POWER BI</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
                             </div>
                             <h3>Finanzas</h3>
                             <p>Dashboard ejecutivo para CFOs: estado financiero de una cadena de restaurantes
                                 centralizado y en tiempo real.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/CFO-Dashboard-PowerBI">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1097,19 +1145,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/Construction Project.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/Construction Project.PNG"
                                 alt="Dashboard de control de proyectos de construcción en Excel" width="600"
                                 height="294" loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>EXCEL</span><span>POWER QUERY</span><span>DAX</span><span>POWER PIVOT</span></span>
+                                <span class="portfolio-stack"><span>EXCEL</span><span>POWER QUERY</span><span>DAX</span><span>POWER PIVOT</span></span>
                             </div>
                             <h3>Proyectos de Construcción</h3>
                             <p>Seguimiento de obras: progreso real vs. planificado, desviaciones de presupuesto,
                                 alertas de riesgo y KPIs como CPI y avance por fase.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/ConstructionProject-Dashboard-Excel">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1118,19 +1166,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/RainforestHotel.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/RainforestHotel.PNG"
                                 alt="Dashboard de ingresos del hotel Rainforest en Excel" width="600" height="374"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>EXCEL</span><span>POWER QUERY</span><span>DAX</span><span>POWER PIVOT</span></span>
+                                <span class="portfolio-stack"><span>EXCEL</span><span>POWER QUERY</span><span>DAX</span><span>POWER PIVOT</span></span>
                             </div>
                             <h3>Ingresos de Hotelería Amazónica</h3>
                             <p>Análisis de ingresos del hotel Rainforest: RevPAR, ADR, ocupación, tendencias y
                                 alertas automáticas de mejora.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/RainforestRevenueIntelligence-Dashboard-Excel">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1139,19 +1187,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/ProjectManagement.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/ProjectManagement.PNG"
                                 alt="Dashboard de gestión de proyectos en Power BI" width="600" height="336"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>POWER BI</span><span>SQL</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
+                                <span class="portfolio-stack"><span>POWER BI</span><span>SQL</span><span>DAX</span><span>HTML</span><span>CSS</span></span>
                             </div>
                             <h3>Gestión de Proyectos</h3>
                             <p>Gestión de proyectos en tiempo real: progreso, costos, presupuestos y KPIs,
                                 conectado a una base de datos remota.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/ProjectManagement-Dashboard-PowerBI">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1160,19 +1208,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/ClimateWaterBalance.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/ClimateWaterBalance.PNG"
                                 alt="Dashboard climatológico de la India en Python y Streamlit" width="600"
                                 height="357" loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>PYTHON</span><span>STREAMLIT</span><span>PLOTLY</span><span>PANDAS</span><span>NUMPY</span></span>
+                                <span class="portfolio-stack"><span>PYTHON</span><span>STREAMLIT</span><span>PLOTLY</span><span>PANDAS</span><span>NUMPY</span></span>
                             </div>
                             <h3>Análisis de Clima y Balance Hídrico</h3>
                             <p>Clima y balance hídrico de la India (1940-2026) por país, estado y ciudad, en un
                                 dashboard multi-página interactivo.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/Climate-Water-Balance-Dashboards">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1181,19 +1229,19 @@
                         </div>
                     </article>
 
-                    <article class="project-card reveal" data-difficulty="avanzado">
-                        <div class="project-media"><img src="./Assets/Img/EarthquakeAnalysis.PNG"
+                    <article class="portfolio-card reveal" data-difficulty="avanzado">
+                        <div class="portfolio-media"><img src="./Assets/Img/EarthquakeAnalysis.PNG"
                                 alt="Análisis global de sismos en Python y Marimo" width="600" height="269"
                                 loading="lazy" decoding="async" /></div>
-                        <div class="project-body">
-                            <div class="project-top">
+                        <div class="portfolio-body">
+                            <div class="portfolio-top">
                                 <span class="diff-badge avanzado">Avanzado</span>
-                                <span class="project-stack"><span>PYTHON</span><span>MARIMO</span><span>PLOTLY</span><span>PANDAS</span><span>NUMPY</span></span>
+                                <span class="portfolio-stack"><span>PYTHON</span><span>MARIMO</span><span>PLOTLY</span><span>PANDAS</span><span>NUMPY</span></span>
                             </div>
                             <h3>Análisis de Sismos Globales</h3>
                             <p>Sismos mundiales de 1970 a 2026: distribución geográfica, magnitud (Mw), profundidad
                                 y evolución histórica de eventos de 5 Mw o más.</p>
-                            <div class="project-links">
+                            <div class="portfolio-links">
                                 <a class="p-link repo" target="_blank" rel="noopener noreferrer"
                                     href="https://github.com/Gbarrantes25/GlobalEarthquakeAnalysis-Dashboards">Repositorio</a>
                                 <a class="p-link demo" target="_blank" rel="noopener noreferrer"
@@ -1248,7 +1296,7 @@
                         <div class="c-schedule">
                             <svg width="18" height="18" aria-hidden="true"><use href="#ico-clock" /></svg>
                             <span><strong>Horario de atención:</strong> lunes a viernes, de 9:00 a 18:00 h (hora de
-                                Lima). <wbr>Respuesta típica en menos de 24 horas hábiles.</span>
+                                Lima).</span>
                         </div>
 
                         <ul class="social-row social-contact">
@@ -1355,7 +1403,7 @@
                         <li><a href="#stack">Stack</a></li>
                         <li><a href="#servicios">Servicios</a></li>
                         <li><a href="#proceso">Proceso</a></li>
-                        <li><a href="#proyectos">Proyectos</a></li>
+                        <li><a href="#proyectos">Portafolio</a></li>
                         <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </nav>

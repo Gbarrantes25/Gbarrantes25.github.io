@@ -838,6 +838,7 @@ h4 {
     margin-top: 2.2rem;
 }
 
+/*
 .hero-trust {
     display: flex;
     flex-wrap: wrap;
@@ -880,23 +881,24 @@ h4 {
     height: 25px;
     object-fit: contain;
 }
+*/
 
 @media (min-width: 600px) {
     .hero-actions {
         justify-content: flex-start;
     }
-
+    /*
     .hero-trust {
         flex-wrap: nowrap;
         justify-content: flex-start;
-    }
+    }*/
 }
 
 @media (min-width: 960px) {
     .hero {
         padding-top: calc(var(--nav-h) + clamp(4rem, 14vh, 7rem));
     }
-
+    
     .hero-inner {
         grid-template-columns: 1fr 1fr;
         gap: 3.5rem;
@@ -1911,8 +1913,10 @@ section {
 }
 
 .plans-group-title h3 {
+    display: inline-flex;
     font-size: 1.15rem;
     font-weight: 600;
+    color: var(--turq);
 }
 
 .plans-group-title span {
@@ -1920,54 +1924,98 @@ section {
     color: var(--faint);
 }
 
+/* — Servicios como texto + acordeón (antes: tarjetas) —
+   Cada servicio es una fila de texto que despliega sus especificaciones
+   al hacer clic en ella. Una sola columna en todos los breakpoints para
+   no alargar la página en móvil; app.js garantiza la apertura exclusiva
+   (al abrir un servicio, el acordeón abierto antes se colapsa). — */
 .plans-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    border-top: 1px solid var(--stroke);
 }
 
-.plan-card {
-    position: relative;
+.plan-acc {
+    border-bottom: 1px solid var(--stroke);
+}
+
+/* El <h4> aporta la jerarquía semántica; el estilo lo manda el botón */
+.plan-acc-heading {
+    margin: 0;
+    font: inherit;
+}
+
+/* Fila del servicio: botón de ancho completo = objetivo táctil amplio */
+.plan-acc-btn {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "name chev"
+        "meta chev";
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: .45rem;
+    width: 100%;
+    padding: 1.05rem .3rem;
+    background: none;
+    border: 0;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--tr);
+}
+
+.plan-acc-btn:hover {
+    background: rgba(255, 255, 255, .028);
+}
+
+.plan-acc-btn:focus-visible {
+    outline-offset: -3px;
+}
+
+.plan-acc-line {
+    grid-area: name;
     display: flex;
-    flex-direction: column;
-    background: var(--panel);
-    border: 1px solid var(--stroke);
-    border-radius: var(--r-lg);
-    padding: 1.5rem 1.4rem;
-    transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .3rem .6rem;
 }
 
-.plan-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(167, 139, 250, .42);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 46px -18px rgba(46, 230, 200, .3);
+.plan-acc-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    transition: color var(--tr);
 }
 
-.plan-card .plan-num {
+.plan-acc-btn .plan-sub {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.plan-acc-meta {
+    grid-area: meta;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.plan-acc-btn .plan-num {
     font-family: var(--font-mono);
     font-size: .64rem;
     letter-spacing: .18em;
     color: var(--faint);
 }
 
-.plan-card h4 {
-    margin-top: .45rem;
-    font-size: var(--fs-h4);
-}
-
-.plan-card .plan-sub {
-    margin-top: .3rem;
-    font-size: .8rem;
-    color: var(--muted);
-    min-height: 2.4em;
-}
-
-.plan-card .plan-price {
-    margin-top: .3rem;
-    padding: .5rem .85rem;
-    width: fit-content;
+.plan-acc-btn .plan-price {
+    padding: .32rem .7rem;
     font-family: var(--font-mono);
-    font-size: .66rem;
+    font-size: .64rem;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--turq);
@@ -1976,48 +2024,66 @@ section {
     border-radius: var(--r-sm);
 }
 
-/* — Acordeón de detalles — */
-.plan-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    padding: .55rem .8rem;
-    font-size: .78rem;
-    font-weight: 600;
+/* Chevron en un halo circular: affordance de "desplegable" */
+.plan-acc-chevron {
+    grid-area: chev;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
     color: var(--muted);
-    background: var(--panel-2);
+    background: var(--panel);
     border: 1px solid var(--stroke);
-    border-radius: var(--r-sm);
-    transition: color var(--tr), border-color var(--tr);
+    border-radius: 50%;
+    transition: transform var(--tr), color var(--tr), border-color var(--tr);
 }
 
-.plan-toggle:hover,
-.plan-toggle:focus-visible {
+.plan-acc-btn:hover .plan-acc-chevron,
+.plan-acc.open .plan-acc-chevron {
     color: var(--turq);
-    border-color: var(--stroke-2);
+    border-color: rgba(46, 230, 200, .38);
 }
 
-.plan-toggle svg {
-    flex: none;
-    transition: transform var(--tr);
-}
-
-.plan-card.open .plan-toggle svg,
-.plan-toggle[aria-expanded="true"] svg {
+.plan-acc.open .plan-acc-chevron {
     transform: rotate(180deg);
 }
 
+.plan-acc.open .plan-acc-name {
+    color: #d6fff6;
+}
+
+/* ≥940px: PLAN/NN · servicio · precio · chevron en una sola línea */
+@media (min-width: 940px) {
+    .plan-acc-btn {
+        grid-template-columns: auto 1fr auto auto;
+        grid-template-areas: "num name price chev";
+        column-gap: 1.15rem;
+        row-gap: 0;
+    }
+
+    /* El contenedor .plan-acc-meta desaparece del flujo: sus hijos pasan
+       a ser ítems directos de la cuadrícula de la fila. */
+    .plan-acc-meta {
+        display: contents;
+    }
+
+    .plan-acc-meta .plan-num {
+        grid-area: num;
+    }
+
+    .plan-acc-meta .plan-price {
+        grid-area: price;
+    }
+}
+
+/* — Acordeón de especificaciones — */
 .plan-details {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows .38s cubic-bezier(.22, 1, .36, 1);
 }
 
-.plan-card.open .plan-details,
-.plan-toggle[aria-expanded="true"] ~ .plan-details {
+.plan-acc.open .plan-details {
     grid-template-rows: 1fr;
 }
 
@@ -2029,7 +2095,7 @@ section {
     display: flex;
     flex-direction: column;
     gap: .42rem;
-    padding: .9rem .2rem;
+    padding: .95rem .3rem 0;
 }
 
 /* FIX CRÍTICO: esta regla estaba rota (`.plan-details ulidden]`) y el
@@ -2059,8 +2125,12 @@ section {
         rgba(46, 230, 200, .1);
 }
 
-.plan-card .plan-cta {
-    margin-top: auto;
+/* CTA "Contactar": vive dentro del acordeón, bajo las especificaciones */
+.plan-details .plan-cta {
+    display: inline-flex;
+    margin: 1.1rem .3rem 1.35rem;
+    padding: .6rem 1.35rem;
+    font-size: .82rem;
 }
 
 /* — Banner Full-Time Partner — */
@@ -2098,6 +2168,7 @@ section {
 
 .partner-banner h4 {
     font-size: 1.1rem;
+    color: var(--turq);
 }
 
 .partner-banner p {
@@ -2117,24 +2188,10 @@ section {
 }
 
 @media (min-width: 640px) {
-    .plans-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .plans-group-title {
         flex-direction: row;
         align-items: baseline;
         gap: .8rem;
-    }
-}
-
-@media (min-width: 1080px) {
-    .plans-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    .plans-grid.dash {
-        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -2288,14 +2345,14 @@ section {
    Las capturas se muestran también en móvil (con altura reducida y
    loading="lazy"): son la prueba de trabajo del portafolio.
    ════════════════════════════════════════════════════════════════════════ */
-.projects-grid {
+.portfolio-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.2rem;
     margin-top: 2.6rem;
 }
 
-.project-card {
+.portfolio-card {
     display: flex;
     flex-direction: column;
     background: var(--panel);
@@ -2306,22 +2363,24 @@ section {
     position: relative;
 }
 
-.project-card:hover {
+.portfolio-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(167, 139, 250, .5);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, .45), var(--glow-azul);
+    border-color: rgba(46, 230, 200, .45);
+    /*border-color: rgba(139, 241, 250, 0.5);*/
+    /*box-shadow: 0 22px 60px rgba(0, 0, 0, .45), var(--glow-azul);*/
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px -18px rgba(46, 230, 200, .3);
 }
 
-.project-card.hide {
+.portfolio-card.hide {
     display: none;
 }
 
-.project-card.fading {
+.portfolio-card.fading {
     opacity: 0;
     transform: scale(.94);
 }
 
-.project-media {
+.portfolio-media {
     position: relative;
     height: 150px;
     background: #0a0f1c;
@@ -2329,7 +2388,7 @@ section {
     border-bottom: 1px solid var(--stroke);
 }
 
-.project-media img {
+.portfolio-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -2338,12 +2397,12 @@ section {
     transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity var(--tr);
 }
 
-.project-card:hover .project-media img {
+.portfolio-card:hover .portfolio-media img {
     transform: scale(1.045);
     opacity: 1;
 }
 
-.project-body {
+.portfolio-body {
     display: flex;
     flex-direction: column;
     gap: .75rem;
@@ -2351,7 +2410,7 @@ section {
     flex: 1;
 }
 
-.project-top {
+.portfolio-top {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -2375,7 +2434,7 @@ section {
     background: rgba(0, 0, 0, .9);
 }
 
-.project-card:hover .diff-badge{
+.portfolio-card:hover .diff-badge{
     transform: scale(1.03);
     background: #000;
 }
@@ -2401,7 +2460,7 @@ section {
 }
 
 
-.project-stack {
+.portfolio-stack {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -2409,17 +2468,17 @@ section {
     font-size: .58rem;
 }
 
-.project-stack span:first-of-type {
+.portfolio-stack span:first-of-type {
     color: rgb(82, 215, 220);
 }
 
-.project-stack span:hover:first-of-type {
+.portfolio-stack span:hover:first-of-type {
     color: var(--turq);
     background: rgb(4, 77, 79,.4);
     box-shadow: 0 4px 10px rgba(17, 192, 211, 0.2);
 }
 
-.project-stack span {
+.portfolio-stack span {
     font-family: var(--font-mono);
     letter-spacing: .07em;
     padding: .24rem .58rem;
@@ -2431,16 +2490,16 @@ section {
 }
 
 
-.project-stack span:hover {
+.portfolio-stack span:hover {
     color: var(--text);
     border-color: rgba(46, 230, 200, .5);
 }
 
-.project-body h3 {
+.portfolio-body h3 {
     font-size: 1.18rem;
 }
 
-.project-body p {
+.portfolio-body p {
     font-size: .84rem;
     color: var(--muted);
     display: -webkit-box;
@@ -2450,7 +2509,7 @@ section {
     overflow: hidden;
 }
 
-.project-links {
+.portfolio-links {
     display: flex;
     gap: .6rem;
     margin-top: auto;
@@ -2498,19 +2557,19 @@ section {
 }
 
 @media (min-width: 480px) {
-    .project-media {
+    .portfolio-media {
         height: 200px;
     }
 }
 
 @media (min-width: 640px) {
-    .projects-grid {
+    .portfolio-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (min-width: 1000px) {
-    .projects-grid {
+    .portfolio-grid {
         grid-template-columns: repeat(3, 1fr);
     }
 }
@@ -3611,6 +3670,10 @@ html.menu-open .chat-w {
     transform: none;
 }
 
+.no-js .plan-details {
+    grid-template-rows: 1fr;
+}
+
 /* — Sin JavaScript: el widget no puede abrirse, se oculta del todo — */
 .no-js .chat-fab,
 .no-js .chat-w {
@@ -3629,6 +3692,10 @@ html.menu-open .chat-w {
     .reveal {
         opacity: 1;
         transform: none;
+    }
+
+    .plan-details {
+        grid-template-rows: 1fr;
     }
 
     .bar {
@@ -3742,11 +3809,16 @@ html.menu-open .chat-w {
 
     .bento-card,
     .stack-tile,
-    .plan-card,
-    .project-card,
+    .plan-acc,
+    .portfolio-card,
     .form-card {
         border-color: #ccc;
         background: #fff;
         break-inside: avoid;
+    }
+
+    /* Las especificaciones de cada servicio se imprimen desplegadas */
+    .plan-details {
+        grid-template-rows: 1fr;
     }
 }
