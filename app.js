@@ -384,7 +384,7 @@
             kpiTotal.textContent = String(cards.length);
         }
 
-        /* KPIs de tecnología: top 2 del ranking */
+        /* KPIs de tecnología: top 2 del ranking
         $$('b[data-auto-tech]').forEach((b, i) => {
             const entry = ranking[i];
             const kpiBox = b.closest('.kpi');
@@ -396,7 +396,7 @@
             b.textContent = String(entry[1]);
             const lbl = kpiBox && kpiBox.querySelector('span');
             if (lbl) lbl.textContent = techLabel(entry[0]);
-        });
+        });*/
 
         /* Gráfico de barras: top 6 de tecnologías */
         const bars = $('#barsChart');
@@ -753,7 +753,7 @@
     const MOD_LABEL = {
         excel: 'Excel',
         powerbi: 'Power BI',
-        hibrida: 'Híbrida (Excel + Power BI)',
+        hibrida: 'Excel + Power BI',
         python: 'Python'
     };
     const dashLabel = $('#dashModLabel');
@@ -766,7 +766,7 @@
     if (modSelect) {
         modSelect.addEventListener('change', () => {
             const mod = modSelect.value;
-            if (dashLabel) dashLabel.textContent = '' + MOD_LABEL[mod];
+            if (dashLabel) dashLabel.textContent = 'Soluciones de análisis y visualización desarrolladas con ' + MOD_LABEL[mod]+'.';
             $$('.plan-acc ul[data-mod]').forEach(ul => {
                 ul.hidden = ul.dataset.mod !== mod;
             });

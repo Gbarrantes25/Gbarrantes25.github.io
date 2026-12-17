@@ -1935,6 +1935,7 @@ section {
     display: grid;
     grid-template-columns: 1fr;
     border-top: 1px solid var(--stroke);
+    margin-top: 1.6rem;
 }
 
 .plan-acc {
@@ -2191,9 +2192,9 @@ section {
 
 @media (min-width: 640px) {
     .plans-group-title {
-        flex-direction: row;
+        /*flex-direction: row;*/
         align-items: baseline;
-        gap: .8rem;
+        gap: .4rem;
     }
 }
 
@@ -2296,7 +2297,7 @@ section {
 }
 
 .step p {
-    font-size: .84rem;
+    font-size: .8rem;
     color: var(--muted);
 }
 
@@ -3118,8 +3119,8 @@ footer {
 
 @media (min-width: 768px){
     .f-meta .social-row a {
-        width: clamp(23px,1vw,38px);
-        height: clamp(23px,1vw,38px);
+        width: clamp(23px,1vw,44px);
+        height: clamp(23px,1vw,44px);
     }
 }
 
