@@ -2174,6 +2174,10 @@ section {
     color: var(--turq);
 }
 
+.partner-banner p:first-of-type{
+    padding: 0.5rem 0;
+}
+
 .partner-banner p {
     font-size: .84rem;
     color: var(--muted);
@@ -2279,6 +2283,11 @@ section {
     --sc-in: var(--magenta);
 }
 
+.step:nth-child(5) {
+    --sc: var(--faint);
+    --sc-in: var(--faint);
+}
+
 .step:nth-child(2) .step-ico {
     color: var(--turq);
 }
@@ -2291,6 +2300,10 @@ section {
     color: var(--magenta);
 }
 
+.step:nth-child(5) .step-ico {
+    color: var(--faint);
+}
+
 .step h4 {
     font-size: 1.05rem;
     margin-bottom: .5rem;
@@ -2299,6 +2312,10 @@ section {
 .step p {
     font-size: .8rem;
     color: var(--muted);
+}
+
+.step p:last-of-type{
+    padding: 0.5rem 0;
 }
 
 @keyframes led-pulse {
@@ -2323,7 +2340,7 @@ section {
 
 @media (min-width: 940px) {
     .process-track {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
     }
 
     /* Conectores entre pasos (solo con espacio de sobra) */
@@ -2370,9 +2387,12 @@ section {
     transform: translateY(-6px);
     border-color: rgba(46, 230, 200, .45);
     /*border-color: rgba(139, 241, 250, 0.5);*/
-    /*box-shadow: 0 22px 60px rgba(0, 0, 0, .45), var(--glow-azul);*/
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px -18px rgba(46, 230, 200, .3);
+    /*box-shadow: 0 22px 60px rgba(0, 0, 0, .45), var(--glow-azul);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px -18px rgba(46, 230, 200, .3);*/
+    border-color: rgba(46, 230, 200, .45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 46px -18px rgba(46, 230, 200, .3);
 }
+
 
 .portfolio-card.hide {
     display: none;
