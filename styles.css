@@ -1631,7 +1631,6 @@ section {
     place-items: center;
     width: clamp(30px, 5vw, 44px);
     aspect-ratio: 1 / 1;
-    height: auto;
     border-radius: var(--r-sm);
     background: var(--panel-2);
     border: 1px solid var(--stroke);
@@ -1642,7 +1641,6 @@ section {
 .bento-card .social-row svg{
     width: 60%;
     aspect-ratio: 1 / 1;
-    height: auto;
 }
 
 .social-row a:hover,
@@ -3141,17 +3139,33 @@ footer {
 .f-meta .social-row {
     margin-top: .75rem;
     justify-content: center;
+    gap: 1rem;
 }
 
 .f-meta .social-row a {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    aspect-ratio: 1 / 1;
+}
+
+.f-meta .social-row svg {
+    width: 24px;
+    aspect-ratio: 1 / 1;
 }
 
 @media (min-width: 768px){
+    .f-meta .social-row {
+        gap: clamp(.5rem, 1vw, 0.85rem);
+    }
+
+
     .f-meta .social-row a {
-        width: clamp(23px,1vw,44px);
-        height: clamp(23px,1vw,44px);
+        width: clamp(25px, 2.5vw, 40px);
+        aspect-ratio: 1 / 1;
+    }
+
+    .f-meta .social-row svg{
+        width: clamp(20px, 2vw, 35px);
+        aspect-ratio: 1 / 1;
     }
 }
 
