@@ -565,7 +565,7 @@ h4 {
     flex: none;
     align-items: center;
     gap: .5rem;
-    padding: .62rem 1.25rem;
+    padding: .62rem 1rem;
     font-size: .85rem;
     font-weight: 600;
     color: #fff;
@@ -1622,16 +1622,27 @@ section {
     gap: .6rem;
 }
 
-.social-row a {
+.bento-card .social-row{
+    gap: clamp(0.85rem,0.85vw,1rem);
+}
+
+.bento-card .social-row a {
     display: grid;
     place-items: center;
-    width: clamp(30px, 2vw, 44px);
-    height: clamp(30px, 2vw, 44px);
+    width: clamp(30px, 5vw, 44px);
+    aspect-ratio: 1 / 1;
+    height: auto;
     border-radius: var(--r-sm);
     background: var(--panel-2);
     border: 1px solid var(--stroke);
     color: var(--muted);
     transition: color var(--tr), border-color var(--tr), box-shadow var(--tr), transform var(--tr-bounce);
+}
+
+.bento-card .social-row svg{
+    width: 60%;
+    aspect-ratio: 1 / 1;
+    height: auto;
 }
 
 .social-row a:hover,
@@ -2623,7 +2634,7 @@ section {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.6rem;
-    align-items: start;
+    align-items: baseline;
 }
 
 .c-methods {
