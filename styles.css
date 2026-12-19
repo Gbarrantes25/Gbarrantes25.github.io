@@ -2554,8 +2554,8 @@ section {
     align-items: center;
     justify-content: center;
     gap: .45rem;
-    padding: .6rem .8rem;
-    font-size: .78rem;
+    padding: .6rem;
+    font-size: clamp(.7rem,.85vh,.78rem);
     font-weight: 600;
     border-radius: var(--r-full);
     border: 1px solid var(--stroke-2);
