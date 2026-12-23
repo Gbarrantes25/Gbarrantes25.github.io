@@ -1262,7 +1262,9 @@ section {
 .sec-kicker::before {
     content: '';
     width: 34px;
-    height: 1px;
+    height: 3px;
+    border: 1px solid var(--grad);
+    border-radius: 10%;
     background: var(--grad);
 }
 
@@ -1850,8 +1852,8 @@ section {
 .sel-label::before {
     content: '';
     width: 22px;
-    height: 1px;
-    background: var(--grad);
+    height: 1.5px;
+    background: var(--turq);
 }
 
 .select-shell:focus-within .sel-label {
