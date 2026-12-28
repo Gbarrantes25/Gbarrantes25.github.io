@@ -29,10 +29,10 @@
    ════════════════════════════════════════════════════════════════════════ */
 :root {
     /* — Color: superficies — */
-    --bg-0: #05070d;
+    --bg-0: #060a14 /* #05070d*/;
     --bg-1: #070b15;
-    --panel: rgba(255, 255, 255, .035);
-    --panel-2: rgba(255, 255, 255, .065);
+    --panel: #0c1322 /*rgba(255, 255, 255, .035)*/;
+    --panel-2: #111a2e /*rgba(255, 255, 255, .065)*/;
     --stroke: rgba(255, 255, 255, .09);
     --stroke-2: rgba(255, 255, 255, .17);
 
@@ -296,6 +296,7 @@ h4 {
         radial-gradient(820px 520px at 88% 12%, rgba(255, 92, 173, .09), transparent 60%),
         radial-gradient(760px 620px at 55% 108%, rgba(167, 139, 250, .08), transparent 60%),
         var(--bg-0);
+    opacity: 0.55;
 }
 
 .bg-decor::before {
@@ -940,8 +941,10 @@ h4 {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     overflow: hidden;
-    box-shadow: var(--shadow-2);
+    /*box-shadow: var(--shadow-2);*/
     border: 1px solid var(--stroke-2);
+    border-color: var(--stroke-2);
+    box-shadow: 0 30px 80px -30px rgba(76, 141, 255,.55) 
 }
 
 /* flex-wrap: en pantallas ≤320px la fila puntos + título + etiqueta no cabe
@@ -1248,7 +1251,7 @@ section {
 }
 
 .sec-kicker {
-    display: inline-flex;
+    display: none/*inline-flex*/;
     align-items: center;
     gap: .8rem;
     font-family: var(--font-mono);
@@ -1291,7 +1294,12 @@ section {
    Base: una columna (logo → bio → KPIs → sectores → social).
    ≥560px: dos columnas. ≥960px: composición completa de 4 columnas.
    ════════════════════════════════════════════════════════════════════════ */
-.bento {
+
+main > section:nth-of-type(even) { 
+    background: linear-gradient(#0a101e, transparent 85%); 
+}
+
+   .bento {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.1rem;
@@ -2163,7 +2171,7 @@ section {
     padding: 1.6rem 1.4rem;
     background:
         radial-gradient(420px 200px at 8% 0%, rgba(76, 141, 255, .12), transparent 70%),
-        radial-gradient(420px 220px at 96% 100%, rgba(255, 92, 173, .1), transparent 70%),
+        radial-gradient(420px 220px at 96% 100%, rgba(255, 92, 173, .1), transparent 5%),
         linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .025));
     border: 1px solid rgba(167, 139, 250, .3);
     border-radius: var(--r-lg);
@@ -2403,12 +2411,12 @@ section {
 
 .portfolio-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(46, 230, 200, .45);
     /*border-color: rgba(139, 241, 250, 0.5);*/
     /*box-shadow: 0 22px 60px rgba(0, 0, 0, .45), var(--glow-azul);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px -18px rgba(46, 230, 200, .3);*/
-    border-color: rgba(46, 230, 200, .45);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 46px -18px rgba(46, 230, 200, .3);
+    /*border-color: rgba(46, 230, 200, .45);*/
+    border: 1.5px solid rgba(46, 230, 200, .45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 12px 30px -18px rgba(46, 230, 200, .3);
 }
 
 
@@ -2423,19 +2431,23 @@ section {
 
 .portfolio-media {
     position: relative;
-    height: 150px;
+    /*height: 150px;*/
+    height: auto;
     background: #0a0f1c;
     overflow: hidden;
-    border-bottom: 1px solid var(--stroke);
+    border-bottom: 1px solid var(--stroke); 
+    aspect-ratio: 16 / 9;
 }
 
 .portfolio-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
-    opacity: .88;
+    object-position: top left;
+    /*object-position: top center;
+    opacity: .88;*/
     transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity var(--tr);
+    opacity: 1; 
 }
 
 .portfolio-card:hover .portfolio-media img {
@@ -2597,11 +2609,12 @@ section {
     transform: translateY(-2px);
 }
 
+/*
 @media (min-width: 480px) {
     .portfolio-media {
         height: 200px;
     }
-}
+}*/
 
 @media (min-width: 640px) {
     .portfolio-grid {
@@ -2611,7 +2624,8 @@ section {
 
 @media (min-width: 1000px) {
     .portfolio-grid {
-        grid-template-columns: repeat(3, 1fr);
+        /*grid-template-columns: repeat(2 1fr)*/
+        gap: 2rem;
     }
 }
 
