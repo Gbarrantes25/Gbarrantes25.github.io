@@ -359,7 +359,7 @@
 
         const TECH_LABEL = {
             'POWER BI': 'Power BI', 'PYTHON': 'Python', 'EXCEL': 'Excel',
-            'DATA STUDIO': 'Data Studio', 'SQL': 'SQL', 'BIGQUERY': 'BigQuery',
+            'DATA STUDIO': 'Data Studio', 'SQL': 'SQL', 'POSTGRESQL': 'PostgreSQL','BIGQUERY': 'BigQuery',
             'DAX': 'DAX', 'POWER QUERY': 'Power Query', 'STREAMLIT': 'Streamlit',
             'MARIMO': 'Marimo', 'PLOTLY': 'Plotly', 'PARÁMETROS': 'Parámetros'
         };
